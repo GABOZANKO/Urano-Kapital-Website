@@ -77,9 +77,7 @@ footer button {
 .brand-button img {
   width: 2.9rem;
   height: 2.9rem;
-  clip-path: inset(7%);
   object-fit: cover;
-  transform: scale(1.18);
 }
 
 .brand-button span,
@@ -93,7 +91,7 @@ footer strong {
 nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(0.8rem, 2vw, 1.5rem);
 }
 
 nav button,
@@ -318,6 +316,7 @@ p {
 .two-column,
 .partner-section,
 .founder-section,
+.market-section,
 .philosophy {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -335,8 +334,37 @@ p {
 .two-column > p,
 .partner-section p,
 .founder-section p,
+.market-section p,
 .philosophy p {
   max-width: 45rem;
+}
+
+.art-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 1px;
+  border-bottom: 1px solid var(--line);
+  background: var(--line);
+}
+
+.art-grid figure {
+  height: 24rem;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #111;
+}
+
+.art-grid figure:first-child {
+  grid-row: span 2;
+  height: 48rem;
+}
+
+.art-grid img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
 .list-section {
@@ -415,12 +443,100 @@ p {
   color: var(--ink);
 }
 
+.market-section {
+  align-items: center;
+  background: #0d0d0d;
+}
+
+.market-section h2,
+.market-section p {
+  color: var(--paper);
+}
+
+.market-section .kicker {
+  color: #ff8a1f;
+}
+
+.terminal {
+  border: 1px solid rgba(246, 243, 237, 0.18);
+  background:
+    linear-gradient(135deg, rgba(0, 62, 216, 0.14), transparent 40%),
+    linear-gradient(315deg, rgba(255, 122, 0, 0.18), transparent 42%),
+    #070707;
+  color: var(--paper);
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.35);
+}
+
+.terminal-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(246, 243, 237, 0.12);
+}
+
+.terminal-top span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.terminal-top span:nth-child(2) {
+  background: #febc2e;
+}
+
+.terminal-top span:nth-child(3) {
+  background: #28c840;
+}
+
+.terminal-top strong {
+  margin-left: auto;
+  color: rgba(246, 243, 237, 0.7);
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.terminal-grid {
+  padding: 0.75rem 1rem;
+}
+
+.terminal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(246, 243, 237, 0.09);
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.terminal-row span:nth-child(2) {
+  color: rgba(246, 243, 237, 0.58);
+}
+
+.terminal-row strong {
+  color: #ff8a1f;
+  font-weight: 400;
+  text-align: right;
+}
+
+.terminal p {
+  margin: 0;
+  padding: 0 1rem 1rem;
+  color: rgba(246, 243, 237, 0.54);
+  font-size: 0.78rem;
+}
+
 .partner-section {
   align-items: center;
   background: #fff;
 }
 
-.wordmark {
+.wordmark,
+.partner-logo {
   display: grid;
   min-height: 14rem;
   place-items: center;
@@ -429,6 +545,42 @@ p {
   font-size: clamp(3rem, 8vw, 7rem);
   font-weight: 300;
   letter-spacing: 0;
+}
+
+.partner-logo {
+  overflow: hidden;
+  background: #111;
+}
+
+.partner-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.text-link {
+  display: inline-flex;
+  margin-top: 0.5rem;
+  border-bottom: 1px solid currentColor;
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.founder-image {
+  min-height: 32rem;
+  margin: 0;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.founder-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: grayscale(1);
 }
 
 .founder-role {
@@ -490,9 +642,7 @@ footer {
 footer img {
   width: 2.4rem;
   height: 2.4rem;
-  clip-path: inset(7%);
   object-fit: cover;
-  transform: scale(1.18);
 }
 
 footer p {
@@ -503,6 +653,13 @@ footer p {
 footer a {
   color: var(--ink);
   font-size: 0.92rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
 }
 
 @media (max-width: 900px) {
@@ -527,6 +684,7 @@ footer a {
   .intro-grid,
   .two-column,
   .partner-section,
+  .market-section,
   .founder-section {
     grid-template-columns: 1fr;
   }
@@ -555,6 +713,25 @@ footer a {
 
   .image-statement {
     min-height: 34rem;
+  }
+
+  .art-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .art-grid figure,
+  .art-grid figure:first-child {
+    grid-row: auto;
+    height: 20rem;
+  }
+
+  .terminal-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .terminal-row strong {
+    text-align: left;
   }
 
   .thesis-section {
@@ -590,5 +767,9 @@ footer a {
   .philosophy button {
     justify-content: center;
     width: 100%;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
   }
 }

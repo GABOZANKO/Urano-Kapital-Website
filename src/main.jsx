@@ -16,6 +16,13 @@ const capitalFormats = [
   'Regional platforms with local partners and institutions'
 ];
 
+const frontierThemes = [
+  'Green energy transition: hydrogen, solar, wind, and next-generation energy systems',
+  'Space exploration, strategic resources, and innovative natural resource extraction',
+  'Decentralized infrastructure, Web3, and emerging financial rails',
+  'AI, quantum computing, AGI, and computational frontiers'
+];
+
 const thesis = [
   ['Dynamic Capital', 'Opportunity-specific structures aligned to ownership, risk, and duration.'],
   ['Radical Technology', 'System-level innovation across AI, energy, infrastructure, and financial rails.'],
@@ -26,6 +33,22 @@ const metrics = [
   ['8+', 'years building the platform'],
   ['20+', 'years global operating experience'],
   ['5', 'core system investment domains']
+];
+
+const marketSignals = [
+  ['AI Compute', 'Capacity', '+ high demand'],
+  ['Copper', 'Industrial input', 'watchlist'],
+  ['Uranium', 'Advanced energy', 'strategic'],
+  ['Gold', 'Reserve asset', 'defensive'],
+  ['Brent', 'Energy benchmark', 'macro'],
+  ['Nasdaq', 'Technology beta', 'signal']
+];
+
+const artPanels = [
+  ['/urano-art-energy.jpg', 'Energy abstraction'],
+  ['/urano-art-glass-warm.jpg', 'Capital flow abstraction'],
+  ['/urano-art-glass-blue.jpg', 'Digital infrastructure abstraction'],
+  ['/urano-art-systems.jpg', 'Systems abstraction']
 ];
 
 function App() {
@@ -61,6 +84,9 @@ function Header({ page, setPage }) {
         <button className={page === 'strategy' ? 'active' : ''} onClick={() => setPage('strategy')}>
           Strategy
         </button>
+        <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
+          Mobile Your Life
+        </a>
         <a href="mailto:team@urano.io">Contact</a>
       </nav>
     </header>
@@ -100,14 +126,23 @@ function HomePage({ setPage }) {
 
       <section className="intro-grid">
         <div>
-          <p className="kicker">Strategic focus</p>
+          <p className="kicker">Development phase</p>
           <h2>Foundational layers for new industries and markets.</h2>
         </div>
         <p>
-          From AI and compute to next-generation energy and strategic supply chains, we target the
-          infrastructure, resources, and financial systems that enable durable technology platforms
-          to emerge.
+          Urano Kapital is currently in its pre-investment and platform development phase, designing
+          a next-generation investment platform that blends venture capital, hedge fund, and private
+          equity strategies to back breakthrough technologies with industrial relevance and global
+          urgency.
         </p>
+      </section>
+
+      <section className="art-grid" aria-label="Urano Kapital visual thesis">
+        {artPanels.map(([src, label]) => (
+          <figure key={src}>
+            <img src={src} alt={label} />
+          </figure>
+        ))}
       </section>
 
       <section className="list-section">
@@ -121,8 +156,26 @@ function HomePage({ setPage }) {
         </div>
       </section>
 
+      <section className="two-column compact-section">
+        <div>
+          <p className="kicker">Frontier focus</p>
+          <h2>Research-driven capital for scientific and industrial breakthroughs.</h2>
+        </div>
+        <div>
+          <p>
+            The platform is being built around technologies that sit at the intersection of
+            cutting-edge science, scalable market potential, and geopolitical relevance.
+          </p>
+          <ul className="quiet-list">
+            {frontierThemes.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="image-statement">
-        <img src="/urano-strategy-abstract.png" alt="Abstract advanced energy and strategic resources landscape" />
+        <img src="/urano-art-glass-violet.jpg" alt="Abstract color field representing capital and technology systems" />
         <div>
           <p className="kicker">Investment thesis</p>
           <h2>Capital deployed where new systems are built.</h2>
@@ -152,8 +205,25 @@ function HomePage({ setPage }) {
         </div>
       </section>
 
+      <section className="two-column subtle">
+        <div>
+          <p className="kicker">Global platform</p>
+          <h2>Operating within the LIFE3 umbrella with a global capital network.</h2>
+        </div>
+        <p>
+          Urano Kapital is currently operating within the LIFE3 umbrella in Bogotá, with Zurich
+          positioned as the next global hub and a capital network extending across Monaco, Frankfurt,
+          London, and Milano. The platform is designed to collaborate with scientific hubs,
+          innovation centers, visionary founders, strategic LPs, and regional partners.
+        </p>
+      </section>
+
+      <MarketPulse />
+
       <section className="partner-section">
-        <div className="wordmark">LIFE3</div>
+        <a className="partner-logo" href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
+          <img src="/life3-logo.png" alt="LIFE3 logo" />
+        </a>
         <div>
           <p className="kicker">Partner platform</p>
           <h2>Investment banking and capital formation behind Urano Kapital.</h2>
@@ -161,6 +231,9 @@ function HomePage({ setPage }) {
             LIFE3 originates deal flow, structures cross-border transactions, and supports the
             execution of complex technology and infrastructure investments globally.
           </p>
+          <a className="text-link" href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
+            Visit Mobile Your Life
+          </a>
         </div>
       </section>
 
@@ -169,14 +242,49 @@ function HomePage({ setPage }) {
   );
 }
 
+function MarketPulse() {
+  return (
+    <section className="market-section">
+      <div>
+        <p className="kicker">Market pulse</p>
+        <h2>Monitoring the inputs behind system-level value creation.</h2>
+        <p>
+          A configurable intelligence layer for commodities, public technology benchmarks, energy
+          inputs, and private-market signals. Live market feeds can be connected through a dedicated
+          data provider in the next build phase.
+        </p>
+      </div>
+      <div className="terminal" aria-label="Market pulse terminal prototype">
+        <div className="terminal-top">
+          <span />
+          <span />
+          <span />
+          <strong>URANO / SIGNALS</strong>
+        </div>
+        <div className="terminal-grid">
+          {marketSignals.map(([name, className, status]) => (
+            <div className="terminal-row" key={name}>
+              <span>{name}</span>
+              <span>{className}</span>
+              <strong>{status}</strong>
+            </div>
+          ))}
+        </div>
+        <p>Prototype interface. Not live market data.</p>
+      </div>
+    </section>
+  );
+}
+
 function FounderSection() {
   return (
     <section className="founder-section">
+      <figure className="founder-image">
+        <img src="/gabriel-zanko.jpg" alt="Gabriel Žanko" />
+      </figure>
       <div>
         <p className="kicker">Founder</p>
         <h2>Gabriel Žanko</h2>
-      </div>
-      <div>
         <p className="founder-role">CEO of LIFE3 and General Partner of Urano Kapital</p>
         <p>
           Gabriel Žanko combines a background in finance, technology, and capital markets with more
@@ -189,6 +297,9 @@ function FounderSection() {
           the Americas. At Urano Kapital, he leads a hands-on, execution-focused approach to investing
           in system-level technologies.
         </p>
+        <a className="text-link" href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">
+          LinkedIn
+        </a>
       </div>
     </section>
   );
@@ -230,6 +341,11 @@ function StrategyPage({ setPage }) {
             equity ownership, selective venture investments, and deal-by-deal SPVs and syndications.
           </p>
           <p>
+            As the platform develops, Urano Kapital is evaluating early equity, structured debt,
+            green bonds, and hybrid financing formats that can support ventures across B2B, B2G, and
+            B2C ecosystems.
+          </p>
+          <p>
             Rather than forcing capital into fixed mandates, we structure each investment
             independently, aligning ownership, risk, and long-term value from day one.
           </p>
@@ -253,6 +369,8 @@ function StrategyPage({ setPage }) {
           while generating durable returns.
         </p>
       </section>
+
+      <MarketPulse />
 
       <section className="philosophy">
         <p className="kicker">Our philosophy</p>
@@ -278,7 +396,15 @@ function Footer({ setPage }) {
         <strong>Urano Kapital</strong>
         <p>Deep Tech Investment Platform</p>
       </div>
-      <a href="mailto:team@urano.io">team@urano.io</a>
+      <div className="footer-links">
+        <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
+          Mobile Your Life
+        </a>
+        <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">
+          LinkedIn
+        </a>
+        <a href="mailto:team@urano.io">team@urano.io</a>
+      </div>
     </footer>
   );
 }
