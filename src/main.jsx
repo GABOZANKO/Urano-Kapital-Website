@@ -22,6 +22,12 @@ const thesis = [
   ['Strategic Resources', 'Critical inputs and geographies that strengthen long-term industrial resilience.']
 ];
 
+const metrics = [
+  ['8+', 'years building the platform'],
+  ['20+', 'years global operating experience'],
+  ['5', 'core system investment domains']
+];
+
 function App() {
   const [page, setPage] = React.useState(() =>
     window.location.pathname.includes('strategy') ? 'strategy' : 'home'
@@ -65,9 +71,9 @@ function HomePage({ setPage }) {
   return (
     <main>
       <section className="hero">
-        <div className="hero-logo">
-          <img src="/urano-logo.png" alt="Urano Kapital logo" />
-        </div>
+        <figure className="hero-image">
+          <img src="/urano-hero-abstract.png" alt="Abstract architecture representing deep tech infrastructure" />
+        </figure>
         <div className="hero-copy">
           <p className="kicker">Institutional deep tech capital</p>
           <h1>Urano Kapital</h1>
@@ -81,6 +87,15 @@ function HomePage({ setPage }) {
             <a href="mailto:team@urano.io">Investment Partnerships</a>
           </div>
         </div>
+      </section>
+
+      <section className="metrics-strip" aria-label="Urano Kapital platform metrics">
+        {metrics.map(([value, label]) => (
+          <div key={label}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
       </section>
 
       <section className="intro-grid">
@@ -103,6 +118,18 @@ function HomePage({ setPage }) {
               <span>{item}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="image-statement">
+        <img src="/urano-strategy-abstract.png" alt="Abstract advanced energy and strategic resources landscape" />
+        <div>
+          <p className="kicker">Investment thesis</p>
+          <h2>Capital deployed where new systems are built.</h2>
+          <p>
+            We focus on technologies that move from research and financial structure into physical
+            infrastructure, industrial capacity, and long-term strategic advantage.
+          </p>
         </div>
       </section>
 
@@ -177,6 +204,10 @@ function StrategyPage({ setPage }) {
           Urano Kapital invests in the foundational systems shaping the next technological era: deep
           technology, advanced energy, and strategic resources.
         </p>
+      </section>
+
+      <section className="strategy-visual">
+        <img src="/urano-strategy-abstract.png" alt="Abstract strategic resources and advanced energy infrastructure" />
       </section>
 
       <section className="thesis-section">
