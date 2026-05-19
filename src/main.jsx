@@ -35,20 +35,36 @@ const metrics = [
   ['5', 'core system investment domains']
 ];
 
-const marketSignals = [
-  ['AI Compute', 'Capacity', '+ high demand'],
-  ['Copper', 'Industrial input', 'watchlist'],
-  ['Uranium', 'Advanced energy', 'strategic'],
-  ['Gold', 'Reserve asset', 'defensive'],
-  ['Brent', 'Energy benchmark', 'macro'],
-  ['Nasdaq', 'Technology beta', 'signal']
+const artPanels = [
+  {
+    src: '/urano-art-energy.jpg',
+    title: 'Energy transition',
+    text: 'Hydrogen, solar, wind, storage, and infrastructure systems that support industrial resilience.'
+  },
+  {
+    src: '/urano-art-glass-warm.jpg',
+    title: 'Frontier capital',
+    text: 'Flexible capital structures for breakthrough science, infrastructure, and strategic markets.'
+  },
+  {
+    src: '/urano-art-glass-blue.jpg',
+    title: 'Computational rails',
+    text: 'AI, quantum computing, decentralized infrastructure, and emerging financial networks.'
+  },
+  {
+    src: '/urano-art-systems.jpg',
+    title: 'Strategic resources',
+    text: 'Critical resources, supply chains, and regional platforms close to where systems are built.'
+  }
 ];
 
-const artPanels = [
-  ['/urano-art-energy.jpg', 'Energy abstraction'],
-  ['/urano-art-glass-warm.jpg', 'Capital flow abstraction'],
-  ['/urano-art-glass-blue.jpg', 'Digital infrastructure abstraction'],
-  ['/urano-art-systems.jpg', 'Systems abstraction']
+const fallbackMarkets = [
+  { name: 'Nasdaq 100', symbol: '^NDX', price: 'monitoring', changePercent: null, status: 'Technology beta' },
+  { name: 'Gold', symbol: 'GC=F', price: 'monitoring', changePercent: null, status: 'Reserve asset' },
+  { name: 'Copper', symbol: 'HG=F', price: 'monitoring', changePercent: null, status: 'Industrial input' },
+  { name: 'Brent Crude', symbol: 'BZ=F', price: 'monitoring', changePercent: null, status: 'Energy benchmark' },
+  { name: 'Uranium ETF', symbol: 'URA', price: 'monitoring', changePercent: null, status: 'Advanced energy' },
+  { name: 'Bitcoin', symbol: 'BTC-USD', price: 'monitoring', changePercent: null, status: 'Digital rails' }
 ];
 
 function App() {
@@ -71,6 +87,11 @@ function App() {
 }
 
 function Header({ page, setPage }) {
+  const goToContact = () => {
+    setPage('home');
+    window.setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 80);
+  };
+
   return (
     <header className="site-header">
       <button className="brand-button" onClick={() => setPage('home')} aria-label="Urano Kapital home">
@@ -84,10 +105,7 @@ function Header({ page, setPage }) {
         <button className={page === 'strategy' ? 'active' : ''} onClick={() => setPage('strategy')}>
           Strategy
         </button>
-        <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
-          Mobile Your Life
-        </a>
-        <a href="mailto:team@urano.io">Contact</a>
+        <button onClick={goToContact}>Contact</button>
       </nav>
     </header>
   );
@@ -110,7 +128,7 @@ function HomePage({ setPage }) {
           </p>
           <div className="hero-actions">
             <button onClick={() => setPage('strategy')}>Investment Strategy</button>
-            <a href="mailto:team@urano.io">Investment Partnerships</a>
+            <a href="#contact">Investment Partnerships</a>
           </div>
         </div>
       </section>
@@ -137,10 +155,14 @@ function HomePage({ setPage }) {
         </p>
       </section>
 
-      <section className="art-grid" aria-label="Urano Kapital visual thesis">
-        {artPanels.map(([src, label]) => (
-          <figure key={src}>
-            <img src={src} alt={label} />
+      <section className="visual-thesis" aria-label="Urano Kapital visual thesis">
+        {artPanels.map((panel) => (
+          <figure key={panel.src}>
+            <img src={panel.src} alt="" />
+            <figcaption>
+              <h3>{panel.title}</h3>
+              <p>{panel.text}</p>
+            </figcaption>
           </figure>
         ))}
       </section>
@@ -232,48 +254,99 @@ function HomePage({ setPage }) {
             execution of complex technology and infrastructure investments globally.
           </p>
           <a className="text-link" href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
-            Visit Mobile Your Life
+            Visit MobileyourLife
           </a>
         </div>
       </section>
 
       <FounderSection />
+      <ContactSection />
     </main>
   );
 }
 
 function MarketPulse() {
+  const [markets, setMarkets] = React.useState(fallbackMarkets);
+  const [state, setState] = React.useState({ loading: true, error: false, updatedAt: null });
+
+  const loadMarkets = React.useCallback(async () => {
+    setState((current) => ({ ...current, loading: true }));
+    try {
+      const response = await fetch('/api/markets', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Market feed unavailable');
+      const payload = await response.json();
+      if (!Array.isArray(payload.markets)) throw new Error('Malformed market feed');
+      setMarkets(payload.markets);
+      setState({ loading: false, error: false, updatedAt: payload.updatedAt || new Date().toISOString() });
+    } catch {
+      setMarkets(fallbackMarkets);
+      setState({ loading: false, error: true, updatedAt: null });
+    }
+  }, []);
+
+  React.useEffect(() => {
+    loadMarkets();
+    const timer = window.setInterval(loadMarkets, 120000);
+    return () => window.clearInterval(timer);
+  }, [loadMarkets]);
+
   return (
     <section className="market-section">
       <div>
         <p className="kicker">Market pulse</p>
         <h2>Monitoring the inputs behind system-level value creation.</h2>
         <p>
-          A configurable intelligence layer for commodities, public technology benchmarks, energy
-          inputs, and private-market signals. Live market feeds can be connected through a dedicated
-          data provider in the next build phase.
+          A live monitoring layer for commodities, technology benchmarks, energy inputs, and digital
+          infrastructure signals that shape deep tech capital allocation.
         </p>
       </div>
-      <div className="terminal" aria-label="Market pulse terminal prototype">
+      <div className="terminal" aria-label="Live market pulse terminal">
         <div className="terminal-top">
           <span />
           <span />
           <span />
-          <strong>URANO / SIGNALS</strong>
+          <strong>{state.loading ? 'URANO / SYNCING' : 'URANO / LIVE SIGNALS'}</strong>
         </div>
         <div className="terminal-grid">
-          {marketSignals.map(([name, className, status]) => (
-            <div className="terminal-row" key={name}>
-              <span>{name}</span>
-              <span>{className}</span>
-              <strong>{status}</strong>
+          {markets.map((market) => (
+            <div className="terminal-row" key={market.symbol}>
+              <span>
+                {market.name}
+                <small>{market.symbol}</small>
+              </span>
+              <span>{market.price}</span>
+              <strong className={market.changePercent >= 0 ? 'positive' : market.changePercent < 0 ? 'negative' : ''}>
+                {formatChange(market.changePercent) || market.status}
+              </strong>
             </div>
           ))}
         </div>
-        <p>Prototype interface. Not live market data.</p>
+        <div className="terminal-footer">
+          <p>
+            {state.error
+              ? 'Live feed temporarily unavailable. Showing monitored instruments.'
+              : `Last updated ${formatTime(state.updatedAt)}`}
+          </p>
+          <button onClick={loadMarkets}>Refresh</button>
+        </div>
       </div>
     </section>
   );
+}
+
+function formatChange(value) {
+  if (typeof value !== 'number' || Number.isNaN(value)) return null;
+  const sign = value > 0 ? '+' : '';
+  return `${sign}${value.toFixed(2)}%`;
+}
+
+function formatTime(value) {
+  if (!value) return 'recently';
+  return new Intl.DateTimeFormat('en', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZoneName: 'short'
+  }).format(new Date(value));
 }
 
 function FounderSection() {
@@ -298,6 +371,23 @@ function FounderSection() {
           in system-level technologies.
         </p>
         <a className="text-link" href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">
+          LinkedIn
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function ContactSection() {
+  return (
+    <section className="contact-section" id="contact">
+      <div>
+        <p className="kicker">Contact</p>
+        <h2>For investment partnerships, co-investment opportunities, and strategic dialogue.</h2>
+      </div>
+      <div className="contact-actions">
+        <a href="mailto:team@urano.io">team@urano.io</a>
+        <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">
           LinkedIn
         </a>
       </div>
@@ -398,12 +488,12 @@ function Footer({ setPage }) {
       </div>
       <div className="footer-links">
         <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
-          Mobile Your Life
+          MobileyourLife
         </a>
         <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">
           LinkedIn
         </a>
-        <a href="mailto:team@urano.io">team@urano.io</a>
+        <a href="#contact">Contact</a>
       </div>
     </footer>
   );
