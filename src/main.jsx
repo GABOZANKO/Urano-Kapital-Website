@@ -2,34 +2,24 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const pillars = [
+const focusAreas = [
   'Artificial intelligence and compute',
-  'Deep technology and industrial systems',
-  'Advanced energy infrastructure',
+  'Advanced energy and industrial systems',
   'Critical resources and supply chains',
   'Emerging financial infrastructure'
 ];
 
-const formats = [
+const capitalFormats = [
   'Deal-by-deal SPVs and syndications',
   'Private market secondary and pre-IPO opportunities',
   'Proprietary research and direct sourcing',
-  'Regional platforms anchoring capital locally and scaling innovation ecosystems'
+  'Regional platforms with local partners and institutions'
 ];
 
 const thesis = [
-  {
-    title: 'Dynamic Capital',
-    text: 'Flexible, opportunity-specific structures aligned to ownership, risk, and long-term value from day one.'
-  },
-  {
-    title: 'Radical Technology',
-    text: 'System-level technologies across AI infrastructure, advanced energy, industrial capability, and financial rails.'
-  },
-  {
-    title: 'Strategic Resources',
-    text: 'Critical inputs, supply chains, and regional platforms that enable resilient new industries to emerge.'
-  }
+  ['Dynamic Capital', 'Opportunity-specific structures aligned to ownership, risk, and duration.'],
+  ['Radical Technology', 'System-level innovation across AI, energy, infrastructure, and financial rails.'],
+  ['Strategic Resources', 'Critical inputs and geographies that strengthen long-term industrial resilience.']
 ];
 
 function App() {
@@ -38,15 +28,15 @@ function App() {
   );
 
   React.useEffect(() => {
-    const path = page === 'strategy' ? '/strategy' : '/';
-    window.history.replaceState(null, '', path);
+    window.history.replaceState(null, '', page === 'strategy' ? '/strategy' : '/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [page]);
 
   return (
     <div className="site-shell">
       <Header page={page} setPage={setPage} />
       {page === 'strategy' ? <StrategyPage setPage={setPage} /> : <HomePage setPage={setPage} />}
-      <Footer />
+      <Footer setPage={setPage} />
     </div>
   );
 }
@@ -54,12 +44,9 @@ function App() {
 function Header({ page, setPage }) {
   return (
     <header className="site-header">
-      <button className="brand-mark" onClick={() => setPage('home')} aria-label="Urano Kapital home">
-        <span className="brand-symbol">UK</span>
-        <span>
-          <strong>Urano Kapital</strong>
-          <small>Deep Tech Investment Platform</small>
-        </span>
+      <button className="brand-button" onClick={() => setPage('home')} aria-label="Urano Kapital home">
+        <img src="/urano-logo.png" alt="" />
+        <span>Urano Kapital</span>
       </button>
       <nav aria-label="Main navigation">
         <button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>
@@ -77,82 +64,74 @@ function Header({ page, setPage }) {
 function HomePage({ setPage }) {
   return (
     <main>
-      <section className="hero-section">
-        <div className="hero-media" aria-hidden="true">
-          <div className="grid-plane" />
-          <div className="orbital-line line-one" />
-          <div className="orbital-line line-two" />
+      <section className="hero">
+        <div className="hero-logo">
+          <img src="/urano-logo.png" alt="Urano Kapital logo" />
         </div>
         <div className="hero-copy">
-          <p className="eyebrow">Institutional deep tech capital</p>
+          <p className="kicker">Institutional deep tech capital</p>
           <h1>Urano Kapital</h1>
-          <p>
+          <p className="lead">
             Urano Kapital invests across the core systems powering the next technological era:
             artificial intelligence, deep tech, advanced energy, critical resources, and emerging
             financial infrastructure.
           </p>
           <div className="hero-actions">
             <button onClick={() => setPage('strategy')}>Investment Strategy</button>
-            <a href="mailto:team@urano.io">Partner With Us</a>
+            <a href="mailto:team@urano.io">Investment Partnerships</a>
           </div>
         </div>
-        <aside className="hero-panel" aria-label="Investment focus">
-          <span>Strategic Focus</span>
-          <strong>AI × Energy × Resources × Financial Infrastructure</strong>
-          <p>Backing foundational layers that enable new industries and markets to emerge.</p>
-        </aside>
       </section>
 
-      <section className="content-band">
-        <div className="section-heading">
-          <p className="eyebrow">Strategic focus</p>
-          <h2>Core systems behind the next economy</h2>
+      <section className="intro-grid">
+        <div>
+          <p className="kicker">Strategic focus</p>
+          <h2>Foundational layers for new industries and markets.</h2>
         </div>
-        <div className="pillar-grid">
-          {pillars.map((pillar) => (
-            <article className="pillar-card" key={pillar}>
-              <span />
-              <h3>{pillar}</h3>
-            </article>
-          ))}
-        </div>
-        <p className="wide-copy">
-          From AI and compute to next-generation energy and strategic supply chains, Urano Kapital
-          targets the foundational layers that enable new industries and markets to emerge.
+        <p>
+          From AI and compute to next-generation energy and strategic supply chains, we target the
+          infrastructure, resources, and financial systems that enable durable technology platforms
+          to emerge.
         </p>
       </section>
 
-      <section className="split-section">
-        <div>
-          <p className="eyebrow">Execution model</p>
-          <h2>Flexible capital for complex opportunities</h2>
-          <p>
-            Urano Kapital operates as a global, multi-stage investment platform deploying capital
-            through flexible, opportunity-specific structures, combining private equity ownership
-            with selective venture and structured investments.
-          </p>
-        </div>
-        <div className="format-list">
-          {formats.map((item) => (
-            <div className="format-row" key={item}>
-              <span />
-              <p>{item}</p>
+      <section className="list-section">
+        <p className="section-label">Core systems</p>
+        <div className="line-list">
+          {focusAreas.map((item) => (
+            <div className="line-row" key={item}>
+              <span>{item}</span>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="life3-section">
-        <div className="life3-mark">
-          <span>Partner Platform</span>
-          <strong>LIFE3</strong>
+      <section className="two-column">
+        <div>
+          <p className="kicker">Execution model</p>
+          <h2>Flexible capital for complex technology and infrastructure investments.</h2>
         </div>
         <div>
-          <p className="eyebrow">Capital formation partner</p>
-          <h2>LIFE3 originates, structures, and executes</h2>
           <p>
-            LIFE3 is the investment banking and capital formation platform behind Urano Kapital,
-            originating deal flow, structuring cross-border transactions, and supporting the
+            Urano Kapital operates as a global, multi-stage investment platform deploying capital
+            through flexible, opportunity-specific structures, combining private equity ownership
+            with selective venture and structured investments.
+          </p>
+          <ul className="quiet-list">
+            {capitalFormats.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="partner-section">
+        <div className="wordmark">LIFE3</div>
+        <div>
+          <p className="kicker">Partner platform</p>
+          <h2>Investment banking and capital formation behind Urano Kapital.</h2>
+          <p>
+            LIFE3 originates deal flow, structures cross-border transactions, and supports the
             execution of complex technology and infrastructure investments globally.
           </p>
         </div>
@@ -166,25 +145,22 @@ function HomePage({ setPage }) {
 function FounderSection() {
   return (
     <section className="founder-section">
-      <div className="founder-portrait" aria-hidden="true">
-        <span>GZ</span>
+      <div>
+        <p className="kicker">Founder</p>
+        <h2>Gabriel Žanko</h2>
       </div>
       <div>
-        <p className="eyebrow">Founder</p>
-        <h2>Gabriel Žanko</h2>
-        <p className="founder-title">CEO of LIFE3 and General Partner of Urano Kapital</p>
+        <p className="founder-role">CEO of LIFE3 and General Partner of Urano Kapital</p>
         <p>
-          Gabriel Žanko brings more than 20 years of experience across finance,
-          telecommunications, and deep technology. Through LIFE3, he has supported the structuring
-          and raising of tens of millions of dollars for global technology and infrastructure
-          ventures, while building platforms that connect capital with emerging systems across AI,
-          energy, and advanced financial infrastructure.
+          Gabriel Žanko combines a background in finance, technology, and capital markets with more
+          than 20 years of global operating experience. After early roles at PwC, Nokia, and Siemens,
+          he founded platforms connecting institutional capital with emerging technologies.
         </p>
         <p>
-          After early roles at PwC, Nokia, and Siemens, he founded platforms connecting
-          institutional capital with emerging technologies. His work spans deep tech, energy
-          infrastructure, and next-generation financial systems across Europe, the Middle East,
-          Asia, and the Americas.
+          Through LIFE3, he has supported the structuring and raising of tens of millions of dollars
+          for global technology and infrastructure ventures across Europe, the Middle East, Asia, and
+          the Americas. At Urano Kapital, he leads a hands-on, execution-focused approach to investing
+          in system-level technologies.
         </p>
       </div>
     </section>
@@ -195,35 +171,29 @@ function StrategyPage({ setPage }) {
   return (
     <main>
       <section className="strategy-hero">
-        <p className="eyebrow">Investment strategy</p>
+        <p className="kicker">Investment strategy</p>
         <h1>Dynamic Capital × Radical Technology × Strategic Resources</h1>
-        <p>
-          Urano Kapital invests in the foundational systems shaping the next technological era:
-          deep technology, advanced energy, and strategic resources.
+        <p className="lead">
+          Urano Kapital invests in the foundational systems shaping the next technological era: deep
+          technology, advanced energy, and strategic resources.
         </p>
       </section>
 
-      <section className="content-band strategy-band">
-        <div className="section-heading">
-          <p className="eyebrow">Thesis intersection</p>
-          <h2>Where capital, technology, and geography converge</h2>
-        </div>
-        <div className="thesis-grid">
-          {thesis.map((item) => (
-            <article className="thesis-card" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
+      <section className="thesis-section">
+        {thesis.map(([title, text]) => (
+          <article key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
       </section>
 
-      <section className="split-section">
+      <section className="two-column">
         <div>
-          <p className="eyebrow">How we deploy capital</p>
-          <h2>Each investment is structured independently</h2>
+          <p className="kicker">How we deploy capital</p>
+          <h2>Each investment is structured independently.</h2>
         </div>
-        <div className="prose-stack">
+        <div>
           <p>
             We deploy capital through flexible, opportunity-specific structures, combining private
             equity ownership, selective venture investments, and deal-by-deal SPVs and syndications.
@@ -240,29 +210,26 @@ function StrategyPage({ setPage }) {
         </div>
       </section>
 
-      <section className="regional-section">
+      <section className="two-column subtle">
         <div>
-          <p className="eyebrow">Regional anchoring</p>
-          <h2>Capital close to where infrastructure is built</h2>
-          <p>
-            Urano Kapital anchors global capital in specific regions and markets, partnering
-            locally to deploy capital into tangible, system-level technologies. We invest close to
-            where infrastructure is built and adopted, supporting advanced energy, industrial
-            capabilities, and critical supply chains that strengthen regional ecosystems while
-            generating durable returns.
-          </p>
+          <p className="kicker">Regional anchoring</p>
+          <h2>Capital close to where infrastructure is built and adopted.</h2>
         </div>
+        <p>
+          Urano Kapital anchors global capital in specific regions and markets, partnering locally to
+          deploy capital into tangible, system-level technologies. We support advanced energy,
+          industrial capabilities, and critical supply chains that strengthen regional ecosystems
+          while generating durable returns.
+        </p>
       </section>
 
-      <section className="philosophy-section">
-        <p className="eyebrow">Our philosophy</p>
+      <section className="philosophy">
+        <p className="kicker">Our philosophy</p>
         <h2>Thesis-driven. Structure-flexible. Long-term focused.</h2>
         <p>
-          Urano Kapital combines dynamic investment structures with ownership in foundational
-          assets, from AI infrastructure and advanced energy to strategic resources and
-          next-generation financial systems. This approach enables Urano Kapital to back
-          unconventional opportunities while remaining disciplined, resilient, and long-term
-          focused.
+          We combine dynamic investment structures with ownership in foundational assets, from AI
+          infrastructure and advanced energy to strategic resources and next-generation financial
+          systems.
         </p>
         <button onClick={() => setPage('home')}>Return to Platform</button>
       </section>
@@ -270,12 +237,15 @@ function StrategyPage({ setPage }) {
   );
 }
 
-function Footer() {
+function Footer({ setPage }) {
   return (
     <footer>
+      <button onClick={() => setPage('home')} aria-label="Urano Kapital home">
+        <img src="/urano-logo.png" alt="" />
+      </button>
       <div>
         <strong>Urano Kapital</strong>
-        <p>Deep tech investment platform for system-level technologies.</p>
+        <p>Deep Tech Investment Platform</p>
       </div>
       <a href="mailto:team@urano.io">team@urano.io</a>
     </footer>
