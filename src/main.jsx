@@ -81,6 +81,21 @@ const chartLines = [
   }
 ];
 
+const researchNotes = [
+  [
+    'Non-imaging optics',
+    'A concentrator architecture focused on maximizing captured solar energy, with wider acceptance angles and reduced tracking precision.'
+  ],
+  [
+    'High-temperature receiver design',
+    'A ceramic exergy receiver concept using silicon carbide to absorb concentrated radiation and transfer heat through ambient air.'
+  ],
+  [
+    'Solid-state thermal storage',
+    'A storage approach based on industrial regenerator principles, designed to extend storage lifespan while reducing cost and operational risk.'
+  ]
+];
+
 function App() {
   const [page, setPage] = React.useState(() =>
     window.location.pathname.includes('strategy') ? 'strategy' : 'home'
@@ -262,6 +277,7 @@ function HomePage({ setPage }) {
       </section>
 
       <CapitalFlows />
+      <ResearchSection />
 
       <section className="partner-section">
         <a className="partner-logo" href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
@@ -335,6 +351,35 @@ function CapitalFlows() {
             </span>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function ResearchSection() {
+  return (
+    <section className="research-section">
+      <div className="research-header">
+        <p className="kicker">Research notes</p>
+        <h2>Advanced energy research inside the Urano thesis.</h2>
+        <p>
+          StorEnergy explored how concentrated solar power could become more competitive through
+          non-imaging optics, high-temperature receivers, and solid-state thermal storage. The work
+          reflects the type of system-level energy infrastructure Urano Kapital studies: deep
+          technology with industrial use cases, physical assets, and regional deployment potential.
+        </p>
+        <a className="text-link" href="/storenergy-research-paper.pdf" target="_blank" rel="noreferrer">
+          Read StorEnergy paper
+        </a>
+      </div>
+      <div className="research-notes">
+        {researchNotes.map(([title, text]) => (
+          <article key={title}>
+            <span />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
