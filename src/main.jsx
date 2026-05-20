@@ -81,6 +81,29 @@ const chartLines = [
   }
 ];
 
+const strategySlides = [
+  {
+    src: '/urano-art-systems.jpg',
+    label: 'Strategic Resources',
+    text: 'Critical inputs, industrial capacity, and regional supply chains.'
+  },
+  {
+    src: '/urano-art-energy.jpg',
+    label: 'Advanced Energy',
+    text: 'Solar, hydrogen, storage, and infrastructure systems.'
+  },
+  {
+    src: '/urano-art-glass-blue.jpg',
+    label: 'Computational Frontiers',
+    text: 'AI, compute, quantum, and emerging financial rails.'
+  },
+  {
+    src: '/urano-art-glass-violet.jpg',
+    label: 'Dynamic Capital',
+    text: 'Flexible structures for complex technology deployment.'
+  }
+];
+
 const researchNotes = [
   [
     'Non-imaging optics',
@@ -356,6 +379,49 @@ function CapitalFlows() {
   );
 }
 
+function StrategyCarousel() {
+  const [active, setActive] = React.useState(0);
+
+  React.useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % strategySlides.length);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <section className="strategy-carousel" aria-label="Strategy visual themes">
+      <div className="carousel-stage">
+        {strategySlides.map((slide, index) => (
+          <figure className={index === active ? 'active' : ''} key={slide.src}>
+            <img src={slide.src} alt="" />
+            <figcaption>
+              <span>{slide.label}</span>
+              <p>{slide.text}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="carousel-copy">
+        <p className="kicker">Thesis lens</p>
+        <h2>Capital, technology, and geography moving as one system.</h2>
+        <div className="carousel-controls" aria-label="Select strategy visual">
+          {strategySlides.map((slide, index) => (
+            <button
+              className={index === active ? 'active' : ''}
+              key={slide.label}
+              onClick={() => setActive(index)}
+              type="button"
+            >
+              {slide.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ResearchSection() {
   return (
     <section className="research-section">
@@ -509,9 +575,7 @@ function StrategyPage({ setPage }) {
         </p>
       </section>
 
-      <section className="strategy-visual">
-        <img src="/urano-art-systems.jpg" alt="Abstract strategic resources and advanced energy infrastructure" />
-      </section>
+      <StrategyCarousel />
 
       <section className="thesis-section">
         {thesis.map(([title, text]) => (
