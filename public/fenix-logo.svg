@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90">
+  <rect width="240" height="90" fill="#0a0a0a" rx="10"/>
+  <!-- Left loop - blue -->
+  <path d="M55 45 C55 30 45 22 35 27 C25 32 22 43 28 50 C34 57 45 57 55 45 C65 33 76 27 87 27 C98 27 108 33 108 45 C108 57 98 63 87 63 C76 63 65 57 55 45Z" 
+    fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right loop - orange -->  
+  <path d="M55 45 C55 57 44 63 33 58 C22 53 19 42 25 35 C31 28 42 28 53 35"
+    fill="none" stroke="#EA580C" stroke-width="5" stroke-linecap="round"/>
+  <!-- Better infinity using two overlapping circles approach -->
+  <ellipse cx="42" cy="45" rx="22" ry="16" fill="none" stroke="#2563EB" stroke-width="4.5"/>
+  <ellipse cx="78" cy="45" rx="22" ry="16" fill="none" stroke="#EA580C" stroke-width="4.5"/>
+  <!-- White overlay to create infinity gap -->
+  <rect x="58" y="36" width="5" height="18" fill="#0a0a0a"/>
+  <!-- Text -->
+  <text x="112" y="41" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" letter-spacing="1">FENIX</text>
+  <text x="112" y="60" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="rgba(255,255,255,0.7)" letter-spacing="0.5">Protocol</text>
+</svg>
