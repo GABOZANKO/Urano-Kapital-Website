@@ -60,8 +60,8 @@ const carouselSlides = [
   { src: '/urano-abstract-5.jpg', label: 'Dynamic capital', desc: 'Opportunity-specific structures aligned to ownership, risk, and long-term duration.' },
   { src: '/urano-art-energy.webp', label: 'Energy transition', desc: 'Advanced nuclear, hydrogen, storage, and industrial infrastructure for the next era.' },
   { src: '/urano-abstract-3.jpg', label: 'Radical technology', desc: 'AI, compute, quantum, and frontier sciences at the system level.' },
-  { src: '/urano-abstract-4.jpg', label: 'Strategic resources', desc: 'Critical minerals, rare earths, and the physical supply chains powering it all.' },
-  { src: '/urano-abstract-1.jpg', label: 'Frontier systems', desc: 'Technologies at the intersection of capital, science, and global transformation.' },
+  { src: '/urano-carousel-abstract-blue-orange.jpg', label: 'Strategic resources', desc: 'Critical minerals, rare earths, and the physical supply chains powering it all.' },
+  { src: '/urano-carousel-abstract-gold-violet.jpg', label: 'Frontier systems', desc: 'Technologies at the intersection of capital, science, and global transformation.' },
 ];
 
 const focusAreas = [
@@ -512,7 +512,7 @@ function EcosystemSection() {
 
         <div className="eco-card">
           <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-logo-wrap fenix-img-wrap eco-logo-link">
-            <img src="/fenix-logo-img.png" alt="Fenix Protocol" className="eco-logo fenix-img" />
+            <img src="/fenix-logo.svg" alt="Fenix Protocol" className="eco-logo fenix-img" />
           </a>
           <div className="eco-badge partner">Frontier infrastructure</div>
           <h3><a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-title-link">Fenix Protocol</a></h3>
@@ -542,7 +542,7 @@ function StructureSection() {
       <div className="structure-grid">
         <div className="struct-card purple-top">
           <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="struct-logo struct-logo-link fenix-img-wrap">
-            <img src="/fenix-logo-img.png" alt="House of Fenix" style={{width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',borderRadius:0}} />
+            <img src="/fenix-logo.svg" alt="House of Fenix" className="fenix-img" />
           </a>
           <p className="struct-entity">Fund manager</p>
           <h3>House of Fenix</h3>

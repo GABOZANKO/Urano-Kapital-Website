@@ -354,11 +354,11 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
   background: #0a0a0a !important;
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 12px;
-  padding: 10px 12px !important;
+  padding: 4px !important;
   overflow: hidden;
 }
-.eco-logo-wrap.fenix-img-wrap { width: 116px; height: 68px; }
-.struct-logo.fenix-img-wrap { width: 104px; height: 64px; }
+.eco-logo-wrap.fenix-img-wrap { width: 152px; height: 76px; }
+.struct-logo.fenix-img-wrap { width: 156px; height: 96px; }
 .fenix-img,
 .struct-logo.fenix-img-wrap img {
   width: 100% !important;
@@ -369,7 +369,7 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
 }
 
 /* Fix footer logo visibility */
-.site-footer .footer-logo-btn img { width: 4rem; height: 4rem; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; object-fit: contain; padding: 2px; }
+.site-footer .footer-logo-btn img { width: 4.8rem; height: 4.8rem; border-radius: 14px; border: 1.5px solid rgba(15,14,23,0.16); background: #fff; object-fit: contain; padding: 0; box-shadow: 0 10px 30px rgba(15,14,23,0.08); }
 
 /* Founder photo — contained, portrait style */
 .founder-image img { 
@@ -405,13 +405,14 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
 .footer-logo-btn { display: flex !important; align-items: center; padding: 0; }
 .footer-logo-btn img { 
   display: block !important;
-  width: 4rem !important; 
-  height: 4rem !important; 
-  border-radius: 12px !important; 
-  border: 1.5px solid var(--border) !important;
+  width: 4.8rem !important;
+  height: 4.8rem !important;
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(15,14,23,0.16) !important;
   background: #fff !important;
   object-fit: contain !important;
-  padding: 3px;
+  padding: 0;
+  box-shadow: 0 10px 30px rgba(15,14,23,0.08);
 }
 
 /* ── STRUCT FENIX ── */
@@ -431,5 +432,98 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
   .cred-tag,
   .cred-rest {
     font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    min-width: 0;
+  }
+
+  .site-header nav {
+    width: 100%;
+    gap: 0.85rem;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+  }
+
+  .hero-section {
+    padding: 4.5rem 1.25rem 3.5rem;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .carousel-section {
+    min-height: 0;
+  }
+
+  .carousel-stage {
+    min-height: 420px;
+  }
+
+  .carousel-figure figcaption {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.5rem;
+  }
+
+  .carousel-figure figcaption span {
+    font-size: 2.1rem;
+  }
+
+  .carousel-figure figcaption p,
+  .carousel-copy p,
+  .section-sub {
+    font-size: 0.95rem;
+  }
+
+  .carousel-nav {
+    padding: 2rem 1.25rem;
+  }
+
+  .carousel-dots {
+    gap: 6px;
+  }
+
+  .carousel-dot-btn {
+    padding: 12px 0;
+  }
+
+  .eco-card,
+  .struct-card {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .eco-logo-wrap.fenix-img-wrap,
+  .struct-logo.fenix-img-wrap {
+    width: min(100%, 168px);
+    height: 88px;
+  }
+
+  .site-footer {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .footer-brand {
+    align-items: center;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
+    gap: 1rem 1.25rem;
+  }
+
+  .footer-logo-btn img {
+    width: 4.4rem !important;
+    height: 4.4rem !important;
   }
 }
