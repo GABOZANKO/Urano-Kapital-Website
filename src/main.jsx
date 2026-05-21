@@ -2,183 +2,91 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const capitalFormats = [
-  'Deal-by-deal SPVs and syndications',
-  'Private market secondary and pre-IPO opportunities',
-  'Proprietary research and direct sourcing',
-  'Regional platforms with local partners and institutions'
-];
-
-const thesis = [
-  ['Dynamic Capital', 'Opportunity-specific structures aligned to ownership, risk, and duration.'],
-  ['Radical Technology', 'System-level innovation across AI, energy, infrastructure, and financial rails.'],
-  ['Strategic Resources', 'Critical inputs and geographies that strengthen long-term industrial resilience.']
-];
-
-const artPanels = [
-  {
-    src: '/urano-art-energy.webp',
-    title: 'Energy transition',
-    text: 'Hydrogen, solar, wind, storage, and infrastructure systems that support industrial resilience.'
-  },
-  {
-    src: '/urano-art-glass-warm.webp',
-    title: 'Frontier capital',
-    text: 'Flexible capital structures for breakthrough science, infrastructure, and strategic markets.'
-  },
-  {
-    src: '/urano-art-glass-blue.webp',
-    title: 'Computational rails',
-    text: 'AI, quantum computing, decentralized infrastructure, and emerging financial networks.'
-  },
-  {
-    src: '/urano-art-systems.webp',
-    title: 'Strategic resources',
-    text: 'Critical resources, supply chains, and regional platforms close to where systems are built.'
-  }
-];
-
-const chartLines = [
-  {
-    label: 'AI & Compute Infrastructure',
-    color: '#ff7a00',
-    points: '34,232 106,218 178,204 250,185 322,158 394,126 466,83 538,34'
-  },
-  {
-    label: 'Gold',
-    color: '#00328f',
-    points: '34,238 106,228 178,216 250,198 322,170 394,142 466,108 538,66'
-  },
-  {
-    label: 'Silver',
-    color: '#b9bdc2',
-    points: '34,244 106,238 178,228 250,218 322,201 394,181 466,160 538,132'
-  },
-  {
-    label: 'Strategic Minerals & Rare Earths',
-    color: '#d4d5d7',
-    points: '34,246 106,240 178,234 250,226 322,215 394,200 466,181 538,151'
-  }
-];
-
-const strategySlides = [
-  {
-    src: '/urano-art-systems.webp',
-    label: 'Strategic Resources',
-    text: 'Critical inputs, industrial capacity, and regional supply chains.'
-  },
-  {
-    src: '/urano-art-energy.webp',
-    label: 'Advanced Energy',
-    text: 'Solar, hydrogen, storage, and infrastructure systems.'
-  },
-  {
-    src: '/urano-art-glass-blue.webp',
-    label: 'Computational Frontiers',
-    text: 'AI, compute, quantum, and emerging financial rails.'
-  },
-  {
-    src: '/urano-art-glass-violet.webp',
-    label: 'Dynamic Capital',
-    text: 'Flexible structures for complex technology deployment.'
-  }
-];
-
-const coreSystemNodes = [
-  ['Technology', 'AI, compute infrastructure, semiconductors, and frontier science.'],
-  ['Capital', 'Private equity-led strategies, structured capital, venture, and financial architecture.'],
-  ['Society', 'Energy, infrastructure, strategic resources, and systems that organize economic activity.']
-];
-
 const investmentPhases = [
   {
-    phase: 'Phase I',
+    phase: 'Phase I', timing: 'Active now', accent: 'purple',
     title: 'Intelligent Systems & Compute',
-    points: ['AI infrastructure & compute', 'Semiconductors & AI chips', 'Capital-efficient technology pillar']
+    body: 'AI infrastructure and semiconductor exposure — the capital-efficient, high-velocity entry point with immediate structural tailwinds from AI adoption across every industry.',
+    tags: ['AI infrastructure', 'Semiconductors', 'AI chips', 'Rare earth inputs']
   },
   {
-    phase: 'Phase II',
+    phase: 'Phase II', timing: 'Near-term', accent: 'orange',
     title: 'Energy & Industrial Deep Tech',
-    points: [
-      'Advanced nuclear and next-generation fission',
-      'Hydrogen, storage, and advanced materials',
-      'Long-duration infrastructure exposure'
-    ]
+    body: 'Advanced nuclear, next-generation fission, and hydrogen infrastructure. The energy systems that will power AI data centers, industrial transition, and the electrification of everything.',
+    tags: ['Advanced nuclear', 'Green hydrogen', 'Energy storage', 'Industrial materials']
   },
   {
-    phase: 'Phase III',
+    phase: 'Phase III', timing: 'Long-term', accent: 'neutral',
     title: 'Strategic Resources & Commodities',
-    points: [
-      'Gold, silver, copper, and strategic minerals',
-      'Critical inputs for AI, energy, and electrification',
-      'Structural exposure, not trading'
-    ]
+    body: 'Gold, silver, copper, rare earths, and critical minerals — the physical supply chains underpinning AI grids and global industrial transition. Long-term structural positioning, not trading.',
+    tags: ['Gold & silver', 'Copper', 'Rare earths', 'AI chip minerals']
   },
   {
-    phase: 'Phase IV',
+    phase: 'Phase IV', timing: 'Horizon', accent: 'purple',
     title: 'Frontier Technologies',
-    points: [
-      'Intelligent systems and frontier compute',
-      'Energy and industrial infrastructure',
-      'Capital and financial architecture'
-    ]
+    body: 'The intersection of intelligent systems, energy infrastructure, capital architecture, and frontier compute. Technologies that define the next global economic cycle.',
+    tags: ['New economic models', 'Decentralized infra', 'Frontier compute', 'Capital architecture']
   }
 ];
 
-const researchNotes = [
-  [
-    'Non-imaging optics',
-    'A concentrator architecture focused on maximizing captured solar energy, with wider acceptance angles and reduced tracking precision.'
-  ],
-  [
-    'High-temperature receiver design',
-    'A ceramic exergy receiver concept using silicon carbide to absorb concentrated radiation and transfer heat through ambient air.'
-  ],
-  [
-    'Solid-state thermal storage',
-    'A storage approach based on industrial regenerator principles, designed to extend storage lifespan while reducing cost and operational risk.'
-  ]
+const instruments = [
+  { name: 'Private equity', desc: 'Primary vehicle', tier: 'primary' },
+  { name: 'Deal-by-deal SPVs', desc: 'Project-specific', tier: 'primary' },
+  { name: 'Venture capital', desc: 'Selective early-stage', tier: 'secondary' },
+  { name: 'Structured deals', desc: 'Debt & hybrid', tier: 'secondary' },
+  { name: 'Green financing', desc: 'Energy & infrastructure', tier: 'tertiary' },
+  { name: 'Pre-IPO & secondaries', desc: 'Private markets', tier: 'tertiary' },
+  { name: 'Digital assets', desc: 'Where appropriate', tier: 'tertiary' },
+];
+
+const presenceList = [
+  { flag: '🇭🇷', city: 'Zagreb', role: 'EU Operating Base' },
+  { flag: '🇩🇰', city: 'Copenhagen', role: 'Hub' },
+  { flag: '🇩🇪', city: 'Frankfurt', role: 'Capital Network' },
+  { flag: '🇬🇧', city: 'London', role: 'Capital Network' },
+  { flag: '🇲🇨', city: 'Monaco', role: 'Capital Network' },
+  { flag: '🇮🇹', city: 'Milan', role: 'Capital Network' },
+];
+
+const chartData = [
+  { label: 'AI & Compute Infrastructure', color: '#EA580C', points: '40,230 110,210 185,185 260,155 335,115 410,70 485,20' },
+  { label: 'Gold', color: '#4F46E5', points: '40,238 110,222 185,202 260,175 335,142 410,105 485,62' },
+  { label: 'Silver', color: '#888780', points: '40,244 110,232 185,218 260,200 335,176 410,150 485,118' },
+  { label: 'Strategic Minerals & Rare Earths', color: '#B4B2A9', points: '40,247 110,238 185,228 260,214 335,196 410,174 485,145' },
 ];
 
 function App() {
   const [page, setPage] = React.useState(() =>
     window.location.pathname.includes('strategy') ? 'strategy' : 'home'
   );
-
   React.useEffect(() => {
     window.history.replaceState(null, '', page === 'strategy' ? '/strategy' : '/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [page]);
-
   return (
     <div className="site-shell">
-      <Header page={page} setPage={setPage} />
+      <SiteHeader page={page} setPage={setPage} />
       {page === 'strategy' ? <StrategyPage setPage={setPage} /> : <HomePage setPage={setPage} />}
-      <Footer setPage={setPage} />
+      <SiteFooter setPage={setPage} />
     </div>
   );
 }
 
-function Header({ page, setPage }) {
-  const goToContact = () => {
+function SiteHeader({ page, setPage }) {
+  const goContact = () => {
     setPage('home');
-    window.setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 80);
+    setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 80);
   };
-
   return (
     <header className="site-header">
-      <button className="brand-button" onClick={() => setPage('home')} aria-label="Urano Kapital home">
-        <img src="/urano-logo.webp" alt="" decoding="async" />
+      <button className="brand-btn" onClick={() => setPage('home')} aria-label="Urano Kapital home">
+        <img src="/urano-logo-new.png" alt="Urano Kapital" />
         <span>Urano Kapital</span>
       </button>
       <nav aria-label="Main navigation">
-        <button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>
-          Platform
-        </button>
-        <button className={page === 'strategy' ? 'active' : ''} onClick={() => setPage('strategy')}>
-          Strategy
-        </button>
-        <button onClick={goToContact}>Contact</button>
+        <button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>Platform</button>
+        <button className={page === 'strategy' ? 'active' : ''} onClick={() => setPage('strategy')}>Strategy</button>
+        <button onClick={goContact}>Contact</button>
       </nav>
     </header>
   );
@@ -187,199 +95,191 @@ function Header({ page, setPage }) {
 function HomePage({ setPage }) {
   return (
     <main>
-      <section className="hero">
-        <figure className="hero-image">
-          <img
-            src="/urano-art-glass-warm.webp"
-            alt="Abstract color field representing Urano Kapital"
-            decoding="async"
-            fetchPriority="high"
-          />
-        </figure>
-        <div className="hero-copy">
-          <p className="kicker">Institutional deep tech capital</p>
-          <h1>Urano Kapital</h1>
-          <p className="lead">
-            Urano Kapital invests across the core systems powering the next technological era:
-            artificial intelligence, deep tech, advanced energy, critical resources, and emerging
-            financial infrastructure.
-          </p>
-          <div className="hero-actions">
-            <button onClick={() => setPage('strategy')}>Investment Strategy</button>
-            <a href="#contact">Investment Partnerships</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="intro-grid">
-        <div>
-          <p className="kicker">Development phase</p>
-          <h2>Foundational systems shaping the next technological era.</h2>
-        </div>
-        <p>
-          Urano Kapital is currently in its pre-investment and platform development phase, designing
-          a next-generation investment platform that blends venture capital, hedge fund, and private
-          equity strategies to back breakthrough technologies with industrial relevance and global
-          urgency.
-        </p>
-      </section>
-
-      <section className="visual-thesis" aria-label="Urano Kapital visual thesis">
-        {artPanels.map((panel) => (
-          <figure key={panel.src}>
-            <img src={panel.src} alt="" loading="lazy" decoding="async" />
-            <figcaption>
-              <h3>{panel.title}</h3>
-              <p>{panel.text}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </section>
-
-      <CoreSystemsGraph />
-      <InvestmentPhasesGraph />
-
-      <section className="image-statement">
-        <img
-          src="/urano-art-glass-violet.webp"
-          alt="Abstract color field representing capital and technology systems"
-          loading="lazy"
-          decoding="async"
-        />
-        <div>
-          <p className="kicker">Investment thesis</p>
-          <h2>Dynamic Capital × Radical Technology × Strategic Resources</h2>
-          <p>
-            Urano Kapital operates at the intersection of capital, technology, and geography,
-            backing foundational assets that move from research and financial structure into
-            physical infrastructure, industrial capacity, and long-term strategic advantage.
-          </p>
-        </div>
-      </section>
-
-      <section className="two-column">
-        <div>
-          <p className="kicker">How we deploy capital</p>
-          <h2>Flexible capital for complex technology and infrastructure investments.</h2>
-        </div>
-        <div>
-          <p>
-            We deploy capital through flexible, opportunity-specific structures, combining private
-            equity ownership, selective venture investments, and deal-by-deal SPVs and syndications.
-          </p>
-          <p>
-            Rather than forcing capital into fixed mandates, we structure each investment
-            independently, aligning ownership, risk, and long-term value from day one.
-          </p>
-          <ul className="quiet-list">
-            {capitalFormats.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="two-column subtle">
-        <div>
-          <p className="kicker">Regional anchoring</p>
-          <h2>Capital close to where infrastructure is built and adopted.</h2>
-        </div>
-        <p>
-          Urano Kapital anchors global capital in specific regions and markets, partnering locally
-          to deploy capital into tangible, system-level technologies. We invest close to where
-          infrastructure is built and adopted, supporting advanced energy, industrial capabilities,
-          and critical supply chains that strengthen regional ecosystems while generating durable
-          returns.
-        </p>
-      </section>
-
-      <CapitalFlows />
-      <ResearchSection />
-
-      <section className="partner-section">
-        <a className="partner-logo" href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
-          <img src="/life3-logo.webp" alt="LIFE3 logo" loading="lazy" decoding="async" />
-        </a>
-        <div>
-          <p className="kicker">Partner platform</p>
-          <h2>Investment banking and capital formation behind Urano Kapital.</h2>
-          <p>
-            LIFE3 originates deal flow, structures cross-border transactions, and supports the
-            execution of complex technology and infrastructure investments globally.
-          </p>
-          <a className="text-link" href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
-            Visit MobileyourLife
-          </a>
-        </div>
-      </section>
-
+      <HeroSection setPage={setPage} />
+      <CredBar />
+      <ThesisSection />
+      <StatsSection />
+      <PhasesSection />
+      <ApproachSection />
+      <CapitalFlowSection />
       <FounderSection />
+      <StructureSection />
       <ContactSection />
     </main>
   );
 }
 
-function CoreSystemsGraph() {
+function HeroSection({ setPage }) {
   return (
-    <section className="systems-map-section">
-      <div className="systems-copy">
-        <p className="kicker">Core systems</p>
-        <h2>Technology, capital, and society converging into system-level transformation.</h2>
-        <p>
-          Urano Kapital is designed around the intersection where radical technologies reshape how
-          societies produce energy, build infrastructure, coordinate capital, and organize economic
-          systems.
+    <section className="hero-section">
+      <div className="hero-left">
+        <p className="eyebrow"><span className="eyebrow-line" />Deep Tech Investment Platform · EU-Based · Since 2017</p>
+        <h1>Capital structured for <em>system-level</em> transformation</h1>
+        <p className="lead">
+          Urano Kapital is a global investment platform backing radical technologies in AI, advanced energy,
+          and strategic resources — the foundational layers defining the next industrial and economic paradigm.
         </p>
+        <div className="hero-actions">
+          <button className="btn-primary" onClick={() => setPage('strategy')}>View strategy →</button>
+          <a className="btn-ghost" href="#contact">Talk to us</a>
+        </div>
       </div>
-      <div className="systems-map" aria-label="Technology, capital, and society diagram">
-        {coreSystemNodes.map(([title, text], index) => (
-          <article className={`system-node node-${index + 1}`} key={title}>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </article>
-        ))}
-        <div className="system-core">
-          <strong>Urano Kapital</strong>
-          <span>Radical technologies + adaptive capital</span>
+      <div className="hero-stats-panel">
+        <p className="panel-label">Platform track record</p>
+        <div className="stat-row">
+          <div className="stat-num">8<span>+</span></div>
+          <div className="stat-desc">Years operating across global deep tech investment and advisory</div>
+        </div>
+        <div className="stat-row">
+          <div className="stat-num"><span>$</span>30<span>M+</span></div>
+          <div className="stat-desc">Raised for technology and infrastructure projects through LIFE3</div>
+        </div>
+        <div className="stat-row last">
+          <div className="stat-num"><span>$</span>100<span>M+</span></div>
+          <div className="stat-desc">Structured across AI, energy, and critical resource ventures globally</div>
         </div>
       </div>
     </section>
   );
 }
 
-function InvestmentPhasesGraph() {
+function CredBar() {
   return (
-    <section className="phase-section">
-      <div className="phase-heading">
-        <p className="kicker">Investment phases</p>
-        <h2>Four structural forces shaping the next global cycle.</h2>
-        <p>
-          We invest across AI and deep tech, energy and industrial infrastructure, capital and
-          financial architecture, and the strategic resources behind them, using the right instrument
-          for the right opportunity.
-        </p>
-        <a className="text-link" href="/urano-capital-deck-2026.pdf" target="_blank" rel="noreferrer">
-          View Urano Kapital deck
-        </a>
+    <div className="cred-bar">
+      <div className="cred-inner">
+        {[
+          ['EU Jurisdiction', 'Croatia / Zagreb'],
+          ['House of Fenix', 'Fund Manager'],
+          ['LIFE3', 'Investment Banking Platform'],
+          ['WEF Davos · LEAP · Techstars', 'Speaking & Mentoring'],
+          ['', 'Europe · Middle East · Asia · Americas'],
+        ].map(([strong, rest], i) => (
+          <React.Fragment key={i}>
+            <div className="cred-item">
+              <span className="cred-dot" />
+              <span className="cred-text">{strong && <strong>{strong}</strong>}{strong ? ' · ' : ''}{rest}</span>
+            </div>
+            {i < 4 && <span className="cred-div" />}
+          </React.Fragment>
+        ))}
       </div>
-      <div className="phase-diagram">
-        <div className="phase-pyramid" aria-hidden="true">
-          <span>Artificial Intelligence</span>
-          <span>Urano Kapital Thesis</span>
-          <span>Energy Infrastructure</span>
-          <span>Strategic Resources</span>
+    </div>
+  );
+}
+
+function ThesisSection() {
+  return (
+    <section className="section" id="thesis">
+      <div className="section-header">
+        <div className="section-eyebrow"><span className="eyebrow-line" /><span>Investment thesis</span></div>
+        <h2>Three structural forces.<br /><em>One coherent thesis.</em></h2>
+        <p className="section-sub">We identify and back technologies at the intersection of intelligent systems, energy infrastructure, and the physical resources that power them both.</p>
+      </div>
+      <div className="thesis-grid">
+        <div className="thesis-card">
+          <div className="thesis-num">01</div>
+          <div className="thesis-icon purple">⚡</div>
+          <h3>Intelligent systems & compute</h3>
+          <p>AI infrastructure, semiconductor supply chains, and compute hardware — the capital-efficient foundation of the next industrial era.</p>
+          <div className="tag-row">
+            <span className="tag purple">AI infrastructure</span>
+            <span className="tag purple">Semiconductors</span>
+            <span className="tag purple">AI chips</span>
+          </div>
         </div>
-        <div className="phase-cards">
-          {investmentPhases.map((phase) => (
-            <article key={phase.phase}>
-              <span>{phase.phase}</span>
-              <h3>{phase.title}</h3>
-              <ul>
-                {phase.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </article>
+        <div className="thesis-card">
+          <div className="thesis-num">02</div>
+          <div className="thesis-icon orange">☢</div>
+          <h3>Energy & industrial deep tech</h3>
+          <p>Advanced nuclear fission, green hydrogen, and energy storage systems. Long-duration, capital-intensive technologies with system-level impact.</p>
+          <div className="tag-row">
+            <span className="tag orange">Advanced nuclear</span>
+            <span className="tag orange">Green hydrogen</span>
+            <span className="tag orange">Energy storage</span>
+          </div>
+        </div>
+        <div className="thesis-card">
+          <div className="thesis-num">03</div>
+          <div className="thesis-icon dark">◈</div>
+          <h3>Strategic resources & commodities</h3>
+          <p>Gold, silver, copper, rare earths, and critical minerals — the physical backbone of AI grids, electrification, and industrial transition.</p>
+          <div className="tag-row">
+            <span className="tag neutral">Gold & silver</span>
+            <span className="tag neutral">Rare earths</span>
+            <span className="tag neutral">Critical minerals</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StatsSection() {
+  return (
+    <div className="stats-band">
+      {[
+        { num: '8+', label: 'Years of platform operations' },
+        { num: '$30M+', label: 'Capital raised via LIFE3' },
+        { num: '$100M+', label: 'Structured across global ventures' },
+        { num: '4', label: 'Investment phases deployed' },
+        { num: '3', label: 'Core thesis pillars' },
+      ].map(({ num, label }) => (
+        <div className="stats-item" key={label}>
+          <div className="stats-num">{num}</div>
+          <div className="stats-label">{label}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PhasesSection() {
+  return (
+    <section className="section phases-section" id="phases">
+      <div className="section-header">
+        <div className="section-eyebrow"><span className="eyebrow-line" /><span>Investment phases</span></div>
+        <h2>A sequenced, <em>deliberate</em> deployment.</h2>
+        <p className="section-sub">Capital deployed across four phases — from near-term compute and AI exposure to long-horizon frontier technologies, each building on the last.</p>
+      </div>
+      <div className="phases-grid">
+        {investmentPhases.map(({ phase, timing, accent, title, body, tags }) => (
+          <div className={`phase-card phase-${accent}`} key={phase}>
+            <div className="phase-header">
+              <span className={`phase-badge ${accent}`}>{phase} · {timing}</span>
+            </div>
+            <h3>{title}</h3>
+            <p>{body}</p>
+            <div className="phase-divider" />
+            <p className="focus-label">Focus areas</p>
+            <div className="tag-row">
+              {tags.map(t => <span className={`tag ${accent}`} key={t}>{t}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ApproachSection() {
+  return (
+    <section className="section approach-section" id="approach">
+      <div className="approach-left">
+        <div className="section-eyebrow"><span className="eyebrow-line" /><span>Capital approach</span></div>
+        <h2>Asset-class agnostic.<br /><em>Opportunity-specific.</em></h2>
+        <p>Urano Kapital deploys capital pragmatically — primarily through private equity, but without dogma. We use the right instrument for each opportunity, whether structured debt, venture, digital assets, or green financing.</p>
+        <blockquote>"We are not tied to a single asset class — we use the right instrument for the right opportunity."</blockquote>
+        <p>Our platform structure — operating through House of Fenix as fund manager and LIFE3 as the investment banking arm — allows us to originate, structure, and execute across geographies and asset types with institutional rigor.</p>
+      </div>
+      <div className="approach-right">
+        <p className="instruments-label">Capital instruments</p>
+        <div className="instruments-list">
+          {instruments.map(({ name, desc, tier }) => (
+            <div className="instrument-row" key={name}>
+              <span className={`instrument-dot ${tier}`} />
+              <span className="instrument-name">{name}</span>
+              <span className="instrument-desc">{desc}</span>
+            </div>
           ))}
         </div>
       </div>
@@ -387,127 +287,43 @@ function InvestmentPhasesGraph() {
   );
 }
 
-function CapitalFlows() {
+function CapitalFlowSection() {
+  const years = ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
   return (
-    <section className="capital-flow-section">
-      <div className="capital-flow-copy">
-        <p className="kicker">Capital flows</p>
-        <h2>Structural capital flows supporting Urano Kapital's thesis.</h2>
-        <p>
-          Indexed investment trends in AI, compute infrastructure, strategic minerals, and hard
-          assets illustrate the system-level markets where Urano Kapital develops research and
-          opportunity-specific capital structures.
-        </p>
-      </div>
-      <div className="chart-card" aria-label="Illustrative capital flows chart">
-        <svg viewBox="0 0 620 360" role="img" aria-labelledby="chart-title">
-          <title id="chart-title">Structural capital flows supporting Urano Kapital's thesis</title>
-          <g className="grid-lines">
-            {[52, 112, 172, 232].map((y) => (
-              <line key={y} x1="34" x2="560" y1={y} y2={y} />
+    <section className="capital-section">
+      <div className="capital-inner">
+        <div className="capital-copy">
+          <div className="section-eyebrow"><span className="eyebrow-line" /><span>Structural tailwinds</span></div>
+          <h2>Converging capital flows supporting the thesis.</h2>
+          <p>AI & compute infrastructure is experiencing exponential investment growth, while gold, silver, and strategic minerals are seeing sustained structural demand — together forming the backbone of the Urano Kapital thesis.</p>
+          <div className="chart-legend">
+            {chartData.map(({ label, color }) => (
+              <div className="legend-item" key={label}>
+                <span className="legend-dot" style={{ background: color }} />
+                <span>{label}</span>
+              </div>
             ))}
-          </g>
-          <g className="axis-labels">
-            <text x="34" y="292">2015</text>
-            <text x="178" y="292">2019</text>
-            <text x="322" y="292">2022</text>
-            <text x="466" y="292">2025</text>
-            <text x="538" y="292">2026</text>
-            <text x="4" y="55">300</text>
-            <text x="4" y="115">225</text>
-            <text x="4" y="175">150</text>
-            <text x="4" y="235">75</text>
-          </g>
-          {chartLines.map((line) => (
-            <g key={line.label}>
-              <polyline points={line.points} fill="none" stroke={line.color} strokeWidth="4" />
-              {line.points.split(' ').map((point) => {
-                const [cx, cy] = point.split(',');
-                return <circle key={`${line.label}-${point}`} cx={cx} cy={cy} r="5" fill={line.color} />;
-              })}
-            </g>
-          ))}
-        </svg>
-        <div className="chart-legend">
-          {chartLines.map((line) => (
-            <span key={line.label}>
-              <i style={{ background: line.color }} />
-              {line.label}
-            </span>
-          ))}
+          </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function StrategyCarousel() {
-  const [active, setActive] = React.useState(0);
-
-  React.useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % strategySlides.length);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  return (
-    <section className="strategy-carousel" aria-label="Strategy visual themes">
-      <div className="carousel-stage">
-        {strategySlides.map((slide, index) => (
-          <figure className={index === active ? 'active' : ''} key={slide.src}>
-            <img src={slide.src} alt="" loading="lazy" decoding="async" />
-            <figcaption>
-              <span>{slide.label}</span>
-              <p>{slide.text}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-      <div className="carousel-copy">
-        <p className="kicker">Thesis lens</p>
-        <h2>Capital, technology, and geography moving as one system.</h2>
-        <div className="carousel-controls" aria-label="Select strategy visual">
-          {strategySlides.map((slide, index) => (
-            <button
-              className={index === active ? 'active' : ''}
-              key={slide.label}
-              onClick={() => setActive(index)}
-              type="button"
-            >
-              {slide.label}
-            </button>
-          ))}
+        <div className="chart-wrap">
+          <svg viewBox="0 0 540 270" xmlns="http://www.w3.org/2000/svg" aria-label="Capital flows chart">
+            <defs>
+              <style>{`.axis text { font-size: 10px; fill: #888780; font-family: 'DM Mono', monospace; }`}</style>
+            </defs>
+            {[0, 75, 150, 225].map(y => (
+              <line key={y} x1="34" y1={y + 10} x2="510" y2={y + 10} stroke="#E8E6E0" strokeWidth="0.5" />
+            ))}
+            {chartData.map(({ color, points }) => (
+              <polyline key={color} points={points} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            ))}
+            {years.map((y, i) => (
+              <text key={y} x={40 + i * (470 / 11)} y="268" className="axis" textAnchor="middle" style={{fontSize:'9px',fill:'#888780',fontFamily:'monospace'}}>{y}</text>
+            ))}
+            {['300', '200', '100', '0'].map((v, i) => (
+              <text key={v} x="28" y={20 + i * 75} className="axis" textAnchor="end" style={{fontSize:'9px',fill:'#888780',fontFamily:'monospace'}}>€{v}Bn</text>
+            ))}
+          </svg>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function ResearchSection() {
-  return (
-    <section className="research-section">
-      <div className="research-header">
-        <p className="kicker">Research notes</p>
-        <h2>Advanced energy research inside the Urano thesis.</h2>
-        <p>
-          StorEnergy explored how concentrated solar power could become more competitive through
-          non-imaging optics, high-temperature receivers, and solid-state thermal storage. The work
-          reflects the type of system-level energy infrastructure Urano Kapital studies: deep
-          technology with industrial use cases, physical assets, and regional deployment potential.
-        </p>
-        <a className="text-link" href="/storenergy-research-paper.pdf" target="_blank" rel="noreferrer">
-          Read StorEnergy paper
-        </a>
-      </div>
-      <div className="research-notes">
-        {researchNotes.map(([title, text]) => (
-          <article key={title}>
-            <span />
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </article>
-        ))}
       </div>
     </section>
   );
@@ -515,106 +331,122 @@ function ResearchSection() {
 
 function FounderSection() {
   return (
-    <section className="founder-section">
-      <figure className="founder-image">
-        <img src="/gabriel-zanko.webp" alt="Gabriel Žanko" loading="lazy" decoding="async" />
-      </figure>
-      <div>
-        <p className="kicker">Founder</p>
+    <section className="founder-section" id="team">
+      <div className="founder-image">
+        <img src="/gabriel-zanko-new.jpg" alt="Gabriel Žanko" loading="lazy" decoding="async" />
+      </div>
+      <div className="founder-copy">
+        <div className="section-eyebrow"><span className="eyebrow-line" /><span>Leadership</span></div>
         <h2>Gabriel Žanko</h2>
-        <p className="founder-role">CEO of LIFE3 and General Partner of Urano Kapital</p>
-        <p>
-          Gabriel Žanko combines a background in finance, technology, and capital markets with more
-          than 20 years of global operating experience. After early roles at PwC, Nokia, and Siemens,
-          he founded platforms connecting institutional capital with emerging technologies.
-        </p>
-        <p>
-          Through LIFE3, he has supported the structuring and raising of tens of millions of dollars
-          for global technology and infrastructure ventures across Europe, the Middle East, Asia, and
-          the Americas. At Urano Kapital, he leads a hands-on, execution-focused approach to investing
-          in system-level technologies.
-        </p>
-        <a className="text-link" href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">
-          LinkedIn
-        </a>
+        <p className="founder-title">General Partner, Urano Kapital · CEO, LIFE3</p>
+        <p>Gabriel brings over 20 years of experience across finance, telecommunications, and deep technology — spanning PwC, Nokia, and Nokia Siemens. Born and raised in Venezuela, he developed early expertise in finance, audit, and complex systems in fast-moving environments, shaping a systems-oriented approach to capital and technology.</p>
+        <p>Through LIFE3, he has structured and raised over $30M for global technology and infrastructure ventures, with $100M+ structured across AI, energy, and strategic resources across Europe, the Middle East, Asia, and the Americas.</p>
+        <div className="founder-credentials">
+          {[
+            ['$30M+', 'Raised for technology and infrastructure projects globally'],
+            ['$100M+', 'Structured across AI, energy, and financial infrastructure'],
+            ['8 years', 'Operating and building the Urano Kapital platform'],
+            ['WEF Davos · LEAP · Techstars · Startup World Cup', 'Speaker & mentor'],
+            ['PwC · Nokia · Nokia Siemens', 'Early career background'],
+          ].map(([strong, rest]) => (
+            <div className="cred-row" key={strong}>
+              <div className="cred-tag">{strong}</div>
+              <div className="cred-rest">{rest}</div>
+            </div>
+          ))}
+        </div>
+        <div className="founder-links">
+          <a className="btn-ghost-sm" href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">LinkedIn →</a>
+          <a className="btn-ghost-sm" href="https://linktr.ee/gabrielzanko" target="_blank" rel="noreferrer">Linktree →</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StructureSection() {
+  return (
+    <section className="section structure-section" id="structure">
+      <div className="section-header">
+        <div className="section-eyebrow"><span className="eyebrow-line" /><span>Legal & operating structure</span></div>
+        <h2>EU-based. <em>Globally structured.</em></h2>
+        <p className="section-sub">Urano Kapital operates from a regulated European foundation, with fund vehicles and jurisdictions that expand as the platform scales.</p>
+      </div>
+      <div className="structure-grid">
+        <div className="struct-card purple-top">
+          <div className="struct-logo">
+            <img src="/urano-logo-new.png" alt="Urano Kapital" />
+          </div>
+          <p className="struct-entity">Fund manager</p>
+          <h3>House of Fenix</h3>
+          <p>EU-based umbrella platform managing Urano Kapital. Oversees fund strategy, LP relationships, and compliance.</p>
+        </div>
+        <div className="struct-card orange-top">
+          <div className="struct-logo urano-badge">UK</div>
+          <p className="struct-entity">Investment platform</p>
+          <h3>Urano Kapital</h3>
+          <p>Croatia-EU based investment strategy and fund platform. Issues SPVs per project and raises dedicated vehicles by sector.</p>
+        </div>
+        <div className="struct-card gray-top">
+          <div className="struct-logo">
+            <img src="/life3-logo-new.png" alt="LIFE3" />
+          </div>
+          <p className="struct-entity">Investment banking</p>
+          <h3>LIFE3</h3>
+          <p>Global deep tech investment banking arm. Originates deals, structures capital, and raises from LPs across the platform.</p>
+        </div>
+      </div>
+      <div className="presence-section">
+        <p className="instruments-label">Global presence</p>
+        <div className="presence-list">
+          {presenceList.map(({ flag, city, role }) => (
+            <div className="presence-pill" key={city}>
+              <span className="presence-flag">{flag}</span>
+              <span><strong>{city}</strong> · {role}</span>
+            </div>
+          ))}
+          <div className="presence-pill">
+            <span className="presence-flag">🌍</span>
+            <span>Middle East · Asia · Americas</span>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
 function ContactSection() {
-  const [form, setForm] = React.useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    website: '',
-    updates: false,
-    message: ''
-  });
-
-  const updateForm = (event) => {
-    const { name, value, checked, type } = event.target;
-    setForm((current) => ({ ...current, [name]: type === 'checkbox' ? checked : value }));
+  const [form, setForm] = React.useState({ firstName: '', lastName: '', email: '', website: '', message: '', updates: false });
+  const update = e => {
+    const { name, value, checked, type } = e.target;
+    setForm(f => ({ ...f, [name]: type === 'checkbox' ? checked : value }));
   };
-
-  const submitForm = (event) => {
-    event.preventDefault();
-    const body = [
-      `Name: ${form.firstName} ${form.lastName}`.trim(),
-      `Email: ${form.email}`,
-      `Website: ${form.website || 'N/A'}`,
-      `News and updates: ${form.updates ? 'Yes' : 'No'}`,
-      '',
-      form.message || 'I would like to discuss an investment partnership or strategic opportunity.'
-    ].join('\n');
-    window.location.href = `mailto:team@urano.io?subject=${encodeURIComponent(
-      'Urano Kapital partnership inquiry'
-    )}&body=${encodeURIComponent(body)}`;
+  const submit = e => {
+    e.preventDefault();
+    const body = [`Name: ${form.firstName} ${form.lastName}`.trim(), `Email: ${form.email}`, `Website: ${form.website || 'N/A'}`, `Updates: ${form.updates ? 'Yes' : 'No'}`, '', form.message || 'I would like to discuss an investment partnership.'].join('\n');
+    window.location.href = `mailto:team@urano.io?subject=${encodeURIComponent('Urano Kapital — partnership inquiry')}&body=${encodeURIComponent(body)}`;
   };
-
   return (
     <section className="contact-section" id="contact">
-      <div>
-        <p className="kicker">Contact</p>
-        <h2>
-          For investment partnerships, co-investments, or strategic opportunities in deep technology
-          and energy infrastructure, please contact our team.
-        </h2>
-        <div className="contact-actions">
+      <div className="contact-left">
+        <p className="eyebrow-light"><span className="eyebrow-line light" />Get in touch</p>
+        <h2>Ready to explore<br /><em>the opportunity?</em></h2>
+        <p>Whether you are an LP evaluating the platform, a founder building in deep tech, or a co-investor — we want to hear from you.</p>
+        <div className="contact-links">
           <a href="mailto:team@urano.io">team@urano.io</a>
-          <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
+          <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
-      <form className="contact-form" onSubmit={submitForm}>
-        <div className="form-grid">
-          <label>
-            First Name <span>required</span>
-            <input name="firstName" value={form.firstName} onChange={updateForm} required />
-          </label>
-          <label>
-            Last Name <span>required</span>
-            <input name="lastName" value={form.lastName} onChange={updateForm} required />
-          </label>
+      <form className="contact-form" onSubmit={submit}>
+        <div className="form-row">
+          <label>First name <span>required</span><input name="firstName" value={form.firstName} onChange={update} required /></label>
+          <label>Last name <span>required</span><input name="lastName" value={form.lastName} onChange={update} required /></label>
         </div>
-        <label>
-          Email <span>required</span>
-          <input name="email" type="email" value={form.email} onChange={updateForm} required />
-        </label>
-        <label>
-          Website
-          <input name="website" type="url" placeholder="https://" value={form.website} onChange={updateForm} />
-        </label>
-        <label>
-          Message
-          <textarea name="message" rows="5" value={form.message} onChange={updateForm} />
-        </label>
-        <label className="checkbox-label">
-          <input name="updates" type="checkbox" checked={form.updates} onChange={updateForm} />
-          <span>Sign up for news and updates</span>
-        </label>
-        <button type="submit">Send Inquiry</button>
+        <label>Email <span>required</span><input name="email" type="email" value={form.email} onChange={update} required /></label>
+        <label>Website <input name="website" type="url" placeholder="https://" value={form.website} onChange={update} /></label>
+        <label>Message <textarea name="message" rows="4" value={form.message} onChange={update} /></label>
+        <label className="checkbox-row"><input name="updates" type="checkbox" checked={form.updates} onChange={update} /><span>Sign up for news and updates</span></label>
+        <button type="submit" className="btn-submit">Send inquiry</button>
       </form>
     </section>
   );
@@ -624,106 +456,115 @@ function StrategyPage({ setPage }) {
   return (
     <main>
       <section className="strategy-hero">
-        <p className="kicker">Investment strategy</p>
+        <p className="eyebrow"><span className="eyebrow-line" />Investment strategy</p>
         <h1>Dynamic Capital × Radical Technology × Strategic Resources</h1>
-        <p className="lead">
-          Urano Kapital invests in the foundational systems shaping the next technological era: deep
-          technology, advanced energy, and strategic resources.
-        </p>
-        <p>
-          We invest in radical, system-level technologies that form the backbone of the next economy:
-          AI and semiconductor infrastructure, advanced energy and industrial systems, strategic
-          resources, and new financial rails that enable decentralized and digital markets.
-        </p>
+        <p className="lead">Urano Kapital invests in the foundational systems shaping the next technological era — deep technology, advanced energy, and strategic resources.</p>
+        <p>We invest in radical, system-level technologies that form the backbone of the next economy: AI and semiconductor infrastructure, advanced energy and industrial systems, strategic resources, and new financial rails enabling decentralized and digital markets.</p>
       </section>
 
-      <StrategyCarousel />
-
-      <section className="thesis-section">
-        {thesis.map(([title, text]) => (
-          <article key={title}>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className="two-column">
-        <div>
-          <p className="kicker">How we deploy capital</p>
-          <h2>Each investment is structured independently.</h2>
+      <section className="section" id="strategy-thesis">
+        <div className="section-header">
+          <div className="section-eyebrow"><span className="eyebrow-line" /><span>Core systems</span></div>
+          <h2>Four domains. <em>One platform.</em></h2>
         </div>
-        <div>
-          <p>
-            We deploy capital through flexible, opportunity-specific structures, combining private
-            equity ownership, selective venture investments, and deal-by-deal SPVs and syndications.
-          </p>
-          <p>
-            Rather than forcing capital into fixed mandates, we structure each investment
-            independently, aligning ownership, risk, and long-term value from day one.
-          </p>
-          <p>
-            In practice, this may involve forming dedicated vehicles alongside local partners,
-            institutions, or co-investors to anchor capital in strategic projects, for example
-            supporting advanced energy or industrial infrastructure initiatives within specific
-            regions through aligned ownership and long-term participation.
-          </p>
+        <div className="core-systems">
+          {[
+            ['Artificial intelligence & compute infrastructure', 'Semiconductors, AI chips, data center infrastructure, and the hardware powering the intelligence layer of every industry.'],
+            ['Advanced energy & industrial systems', 'Next-generation nuclear, green hydrogen, energy storage, and industrial deep tech enabling the physical infrastructure of the energy transition.'],
+            ['Critical resources & strategic supply chains', 'Gold, silver, copper, rare earths, and the minerals critical to AI chips, EV batteries, and global energy systems.'],
+            ['Emerging financial infrastructure', 'Decentralized protocols, digital asset infrastructure, and new financial rails that enable programmable ownership and global capital coordination.'],
+          ].map(([title, body]) => (
+            <div className="core-row" key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="two-column subtle">
-        <div>
-          <p className="kicker">Regional anchoring</p>
-          <h2>Capital close to where infrastructure is built and adopted.</h2>
+      <div className="strategy-divider" />
+
+      <section className="section">
+        <div className="section-header">
+          <div className="section-eyebrow"><span className="eyebrow-line" /><span>Investment phases</span></div>
+          <h2>A four-phase framework.</h2>
         </div>
-        <p>
-          Urano Kapital anchors global capital in specific regions and markets, partnering locally to
-          deploy capital into tangible, system-level technologies. We invest close to where
-          infrastructure is built and adopted, supporting advanced energy, industrial capabilities,
-          and critical supply chains that strengthen regional ecosystems while generating durable
-          returns.
-        </p>
+        <div className="phases-grid">
+          {investmentPhases.map(({ phase, timing, accent, title, body, tags }) => (
+            <div className={`phase-card phase-${accent}`} key={phase}>
+              <div className="phase-header">
+                <span className={`phase-badge ${accent}`}>{phase} · {timing}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <div className="phase-divider" />
+              <p className="focus-label">Focus areas</p>
+              <div className="tag-row">
+                {tags.map(t => <span className={`tag ${accent}`} key={t}>{t}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
-      <CapitalFlows />
+      <div className="strategy-divider" />
 
-      <section className="philosophy">
-        <p className="kicker">Our philosophy</p>
-        <h2>Urano Kapital operates at the intersection of capital, technology, and geography.</h2>
-        <p>
-          We combine dynamic investment structures with ownership in foundational assets, from AI
-          infrastructure and advanced energy to strategic resources and next-generation financial
-          systems.
-        </p>
-        <p>
-          Our approach is thesis-driven and structure-flexible, enabling us to back unconventional
-          opportunities while remaining disciplined, resilient, and long-term focused.
-        </p>
-        <button onClick={() => setPage('home')}>Return to Platform</button>
+      <section className="section approach-section">
+        <div className="approach-left">
+          <div className="section-eyebrow"><span className="eyebrow-line" /><span>How we deploy capital</span></div>
+          <h2>Each investment structured <em>independently.</em></h2>
+          <p>We deploy capital through flexible, opportunity-specific structures — combining private equity ownership, selective venture investments, and deal-by-deal SPVs and syndications.</p>
+          <blockquote>"Rather than forcing capital into fixed mandates, we structure each investment independently, aligning ownership, risk, and long-term value from day one."</blockquote>
+          <p>In practice, this may involve forming dedicated vehicles alongside local partners, institutions, or co-investors to anchor capital in strategic projects — supporting advanced energy or industrial infrastructure initiatives within specific regions through aligned ownership and long-term participation.</p>
+        </div>
+        <div className="approach-right">
+          <p className="instruments-label">Capital instruments</p>
+          <div className="instruments-list">
+            {instruments.map(({ name, desc, tier }) => (
+              <div className="instrument-row" key={name}>
+                <span className={`instrument-dot ${tier}`} />
+                <span className="instrument-name">{name}</span>
+                <span className="instrument-desc">{desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="strategy-divider subtle" />
+
+      <section className="section philosophy-section">
+        <div className="section-eyebrow"><span className="eyebrow-line" /><span>Our philosophy</span></div>
+        <h2>At the intersection of capital,<br /><em>technology, and geography.</em></h2>
+        <div className="philosophy-cols">
+          <p>We combine dynamic investment structures with ownership in foundational assets — from AI infrastructure and advanced energy to strategic resources and next-generation financial systems. Our approach is thesis-driven and structure-flexible, enabling us to back unconventional opportunities while remaining disciplined, resilient, and long-term focused.</p>
+          <p>Urano Kapital anchors global capital in specific regions and markets, partnering locally to deploy capital into tangible, system-level technologies. We invest close to where infrastructure is built and adopted — supporting advanced energy, industrial capabilities, and critical supply chains that strengthen regional ecosystems while generating durable returns.</p>
+        </div>
+        <button className="btn-primary" onClick={() => setPage('home')} style={{marginTop:'2.5rem'}}>Return to platform →</button>
       </section>
     </main>
   );
 }
 
-function Footer({ setPage }) {
+function SiteFooter({ setPage }) {
   return (
-    <footer>
-      <button onClick={() => setPage('home')} aria-label="Urano Kapital home">
-        <img src="/urano-logo.webp" alt="" loading="lazy" decoding="async" />
-      </button>
-      <div>
-        <strong>Urano Kapital</strong>
-        <p>Deep Tech Investment Platform</p>
+    <footer className="site-footer">
+      <div className="footer-brand">
+        <button onClick={() => setPage('home')} aria-label="Urano Kapital home">
+          <img src="/urano-logo-new.png" alt="Urano Kapital" />
+        </button>
+        <div>
+          <strong>Urano Kapital</strong>
+          <p>Deep Tech Investment Platform · House of Fenix · EU</p>
+        </div>
       </div>
       <div className="footer-links">
-        <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
-          MobileyourLife
-        </a>
-        <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">
-          LinkedIn
-        </a>
-        <a href="#contact">Contact</a>
+        <button onClick={() => setPage('strategy')}>Strategy</button>
+        <button onClick={() => setPage('home')}>Platform</button>
+        <a href="mailto:team@urano.io">Contact</a>
+        <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
+      <p className="footer-legal">EU-based (Croatia) · Managed by House of Fenix · For qualified investors only. Not an offer to sell securities.</p>
     </footer>
   );
 }
