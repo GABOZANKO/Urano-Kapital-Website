@@ -81,29 +81,51 @@ function VennSection() {
         <div className="venn-left">
           <div className="section-eyebrow"><span className="eyebrow-line" /><span>Thesis intersection</span></div>
           <h2>Dynamic Capital × Radical Technology × <em>Strategic Resources</em></h2>
-          <p>Urano Kapital exists at the intersection of three forces. Our edge lies where cutting-edge science meets scalable market potential — and where long-duration capital meets system-level transformation.</p>
+          <p>Urano Kapital exists at the intersection of three structural forces. Our edge lies where cutting-edge science meets scalable market potential — and where long-duration capital meets system-level transformation.</p>
+          <div className="venn-formula">
+            <span>Dynamic Capital</span>
+            <span className="venn-times">×</span>
+            <span>Radical Technology</span>
+            <span className="venn-times">×</span>
+            <span>Strategic Resources</span>
+          </div>
         </div>
         <div className="venn-diagram">
-          <svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <style>{`
-                .vt { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; fill: #0F0E17; }
-                .vs { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; fill: #3D3D4E; }
-                .vc { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; fill: #fff; }
-              `}</style>
+              <radialGradient id="gradOrange" cx="45%" cy="40%" r="55%">
+                <stop offset="0%" stopColor="#FB923C" stopOpacity="0.7"/>
+                <stop offset="100%" stopColor="#EA580C" stopOpacity="0.15"/>
+              </radialGradient>
+              <radialGradient id="gradBlue" cx="55%" cy="40%" r="55%">
+                <stop offset="0%" stopColor="#818CF8" stopOpacity="0.6"/>
+                <stop offset="100%" stopColor="#4F46E5" stopOpacity="0.12"/>
+              </radialGradient>
+              <radialGradient id="gradWhite" cx="50%" cy="40%" r="55%">
+                <stop offset="0%" stopColor="#F0F0F8" stopOpacity="0.85"/>
+                <stop offset="100%" stopColor="#E8E8F4" stopOpacity="0.2"/>
+              </radialGradient>
             </defs>
-            <circle cx="200" cy="140" r="110" fill="rgba(234,88,12,0.12)" stroke="#EA580C" strokeWidth="1.5" />
-            <circle cx="300" cy="140" r="110" fill="rgba(79,70,229,0.12)" stroke="#4F46E5" strokeWidth="1.5" />
-            <circle cx="250" cy="230" r="110" fill="rgba(15,14,23,0.07)" stroke="#0F0E17" strokeWidth="1.5" />
-            <text x="158" y="108" className="vt" textAnchor="middle">Dynamic</text>
-            <text x="158" y="124" className="vt" textAnchor="middle">Capital</text>
-            <text x="342" y="108" className="vt" textAnchor="middle">Radical</text>
-            <text x="342" y="124" className="vt" textAnchor="middle">Technology</text>
-            <text x="250" y="318" className="vt" textAnchor="middle">Strategic</text>
-            <text x="250" y="334" className="vt" textAnchor="middle">Resources</text>
-            <circle cx="250" cy="168" r="52" fill="rgba(79,70,229,0.85)" />
-            <text x="250" y="162" className="vc" textAnchor="middle">URANO</text>
-            <text x="250" y="179" className="vc" textAnchor="middle">KAPITAL</text>
+            {/* Label above */}
+            <text x="16" y="26" fontFamily="'DM Mono', monospace" fontSize="10" fontWeight="500" fill="#8888A0" letterSpacing="2">URANO KAPITAL</text>
+            {/* Three circles — matching presentation style */}
+            {/* Top: Dynamic Capital (orange) */}
+            <circle cx="230" cy="148" r="118" fill="url(#gradOrange)" stroke="#EA580C" strokeWidth="1.5"/>
+            {/* Bottom-left: Strategic Resources (white/light) */}
+            <circle cx="168" cy="252" r="118" fill="url(#gradWhite)" stroke="#C8C8E0" strokeWidth="1.5"/>
+            {/* Bottom-right: Radical Technologies (blue) */}
+            <circle cx="292" cy="252" r="118" fill="url(#gradBlue)" stroke="#4F46E5" strokeWidth="1.5"/>
+            {/* Labels */}
+            <text x="230" y="72" fontFamily="'DM Sans', sans-serif" fontSize="14" fontWeight="600" fill="#0F0E17" textAnchor="middle">Dynamic</text>
+            <text x="230" y="90" fontFamily="'DM Sans', sans-serif" fontSize="14" fontWeight="600" fill="#0F0E17" textAnchor="middle">Capital</text>
+            <text x="100" y="318" fontFamily="'DM Sans', sans-serif" fontSize="13" fontWeight="600" fill="#0F0E17" textAnchor="middle">Strategic</text>
+            <text x="100" y="334" fontFamily="'DM Sans', sans-serif" fontSize="13" fontWeight="600" fill="#0F0E17" textAnchor="middle">Resources</text>
+            <text x="358" y="318" fontFamily="'DM Sans', sans-serif" fontSize="13" fontWeight="600" fill="#0F0E17" textAnchor="middle">Radical</text>
+            <text x="358" y="334" fontFamily="'DM Sans', sans-serif" fontSize="13" fontWeight="600" fill="#0F0E17" textAnchor="middle">Technologies</text>
+            {/* Center intersection — Urano Kapital */}
+            <ellipse cx="230" cy="222" rx="48" ry="42" fill="rgba(30,20,80,0.82)"/>
+            <text x="230" y="216" fontFamily="'DM Sans', sans-serif" fontSize="12" fontWeight="700" fill="#ffffff" textAnchor="middle">URANO</text>
+            <text x="230" y="232" fontFamily="'DM Sans', sans-serif" fontSize="12" fontWeight="700" fill="#ffffff" textAnchor="middle">KAPITAL</text>
           </svg>
         </div>
       </div>
