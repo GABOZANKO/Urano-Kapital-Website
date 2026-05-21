@@ -91,47 +91,13 @@ function VennSection() {
           </div>
         </div>
         <div className="venn-diagram">
-          <svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="gradOrange" cx="45%" cy="40%" r="55%">
-                <stop offset="0%" stopColor="#FB923C" stopOpacity="0.7"/>
-                <stop offset="100%" stopColor="#EA580C" stopOpacity="0.15"/>
-              </radialGradient>
-              <radialGradient id="gradBlue" cx="55%" cy="40%" r="55%">
-                <stop offset="0%" stopColor="#818CF8" stopOpacity="0.6"/>
-                <stop offset="100%" stopColor="#4F46E5" stopOpacity="0.12"/>
-              </radialGradient>
-              <radialGradient id="gradWhite" cx="50%" cy="40%" r="55%">
-                <stop offset="0%" stopColor="#F0F0F8" stopOpacity="0.85"/>
-                <stop offset="100%" stopColor="#E8E8F4" stopOpacity="0.2"/>
-              </radialGradient>
-            </defs>
-            {/* Label above */}
-            <text x="16" y="26" fontFamily="'DM Mono', monospace" fontSize="10" fontWeight="500" fill="#8888A0" letterSpacing="2">URANO KAPITAL</text>
-            {/* Three circles — matching presentation style */}
-            {/* Top: Dynamic Capital (orange) */}
-            <circle cx="230" cy="148" r="118" fill="url(#gradOrange)" stroke="#EA580C" strokeWidth="1.5"/>
-            {/* Bottom-left: Strategic Resources (white/light) */}
-            <circle cx="168" cy="252" r="118" fill="url(#gradWhite)" stroke="#C8C8E0" strokeWidth="1.5"/>
-            {/* Bottom-right: Radical Technologies (blue) */}
-            <circle cx="292" cy="252" r="118" fill="url(#gradBlue)" stroke="#4F46E5" strokeWidth="1.5"/>
-            {/* Labels */}
-            <text x="230" y="72" fontFamily="'DM Sans', sans-serif" fontSize="14" fontWeight="600" fill="#0F0E17" textAnchor="middle">Dynamic</text>
-            <text x="230" y="90" fontFamily="'DM Sans', sans-serif" fontSize="14" fontWeight="600" fill="#0F0E17" textAnchor="middle">Capital</text>
-            <text x="100" y="318" fontFamily="'DM Sans', sans-serif" fontSize="13" fontWeight="600" fill="#0F0E17" textAnchor="middle">Strategic</text>
-            <text x="100" y="334" fontFamily="'DM Sans', sans-serif" fontSize="13" fontWeight="600" fill="#0F0E17" textAnchor="middle">Resources</text>
-            <text x="358" y="318" fontFamily="'DM Sans', sans-serif" fontSize="13" fontWeight="600" fill="#0F0E17" textAnchor="middle">Radical</text>
-            <text x="358" y="334" fontFamily="'DM Sans', sans-serif" fontSize="13" fontWeight="600" fill="#0F0E17" textAnchor="middle">Technologies</text>
-            {/* Center intersection — Urano Kapital */}
-            <ellipse cx="230" cy="222" rx="48" ry="42" fill="rgba(30,20,80,0.82)"/>
-            <text x="230" y="216" fontFamily="'DM Sans', sans-serif" fontSize="12" fontWeight="700" fill="#ffffff" textAnchor="middle">URANO</text>
-            <text x="230" y="232" fontFamily="'DM Sans', sans-serif" fontSize="12" fontWeight="700" fill="#ffffff" textAnchor="middle">KAPITAL</text>
-          </svg>
+          <img src="/urano-venn.png" alt="Urano Kapital Investment Thesis Intersection — Dynamic Capital × Radical Technology × Strategic Resources" />
         </div>
       </div>
     </section>
   );
 }
+
 
 function App() {
   const [page, setPage] = React.useState(() =>
@@ -487,6 +453,7 @@ function FounderSection() {
           ].map(([strong, rest]) => (
             <div className="cred-row" key={strong}>
               <div className="cred-tag">{strong}</div>
+              <div className="cred-sep">—</div>
               <div className="cred-rest">{rest}</div>
             </div>
           ))}
@@ -544,8 +511,8 @@ function EcosystemSection() {
         </div>
 
         <div className="eco-card">
-          <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-logo-wrap fenix-bg eco-logo-link">
-            <img src="/fenix-logo.svg" alt="Fenix Protocol" className="eco-logo fenix-img" />
+          <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-logo-wrap fenix-img-wrap eco-logo-link">
+            <img src="/fenix-logo-img.png" alt="Fenix Protocol" className="eco-logo fenix-img" />
           </a>
           <div className="eco-badge partner">Frontier infrastructure</div>
           <h3><a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-title-link">Fenix Protocol</a></h3>
@@ -574,8 +541,8 @@ function StructureSection() {
       </div>
       <div className="structure-grid">
         <div className="struct-card purple-top">
-          <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="struct-logo struct-logo-link fenix-bg-struct">
-            <img src="/fenix-logo.svg" alt="House of Fenix" style={{width:'100%',height:'100%',objectFit:'contain'}} />
+          <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="struct-logo struct-logo-link fenix-img-wrap">
+            <img src="/fenix-logo-img.png" alt="House of Fenix" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'10px'}} />
           </a>
           <p className="struct-entity">Fund manager</p>
           <h3>House of Fenix</h3>
@@ -738,7 +705,7 @@ function StrategyPage({ setPage }) {
 
 function SiteFooter({ setPage }) {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="footer">
       <div className="footer-brand">
         <button onClick={() => setPage('home')} aria-label="Urano Kapital home" className="footer-logo-btn">
           <img src="/urano-logo.webp" alt="Urano Kapital" />
