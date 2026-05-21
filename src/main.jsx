@@ -57,10 +57,11 @@ const chartData = [
 ];
 
 const carouselSlides = [
-  { src: '/urano-abstract-3.jpg', label: 'Dynamic capital', desc: 'Opportunity-specific structures aligned to ownership, risk, and long-term duration.' },
+  { src: '/urano-abstract-5.jpg', label: 'Dynamic capital', desc: 'Opportunity-specific structures aligned to ownership, risk, and long-term duration.' },
   { src: '/urano-art-energy.webp', label: 'Energy transition', desc: 'Advanced nuclear, hydrogen, storage, and industrial infrastructure for the next era.' },
-  { src: '/urano-abstract-1.jpg', label: 'Radical technology', desc: 'AI, compute, quantum, and frontier sciences at the system level.' },
-  { src: '/urano-abstract-2.jpg', label: 'Strategic resources', desc: 'Critical minerals, rare earths, and the physical supply chains powering it all.' },
+  { src: '/urano-abstract-3.jpg', label: 'Radical technology', desc: 'AI, compute, quantum, and frontier sciences at the system level.' },
+  { src: '/urano-abstract-4.jpg', label: 'Strategic resources', desc: 'Critical minerals, rare earths, and the physical supply chains powering it all.' },
+  { src: '/urano-abstract-1.jpg', label: 'Frontier systems', desc: 'Technologies at the intersection of capital, science, and global transformation.' },
 ];
 
 const focusAreas = [
@@ -71,6 +72,44 @@ const focusAreas = [
   { icon: '⛏️', label: 'Natural Resources', desc: 'Innovative extraction, rare earths, and strategic minerals' },
   { icon: '💹', label: 'Financial Architecture', desc: 'Multi-stage capital: equity, debt, green bonds, and hybrid financing' },
 ];
+
+
+function VennSection() {
+  return (
+    <section className="venn-section">
+      <div className="venn-inner">
+        <div className="venn-left">
+          <div className="section-eyebrow"><span className="eyebrow-line" /><span>Thesis intersection</span></div>
+          <h2>Dynamic Capital × Radical Technology × <em>Strategic Resources</em></h2>
+          <p>Urano Kapital exists at the intersection of three forces. Our edge lies where cutting-edge science meets scalable market potential — and where long-duration capital meets system-level transformation.</p>
+        </div>
+        <div className="venn-diagram">
+          <svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <style>{`
+                .vt { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; fill: #0F0E17; }
+                .vs { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; fill: #3D3D4E; }
+                .vc { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; fill: #fff; }
+              `}</style>
+            </defs>
+            <circle cx="200" cy="140" r="110" fill="rgba(234,88,12,0.12)" stroke="#EA580C" strokeWidth="1.5" />
+            <circle cx="300" cy="140" r="110" fill="rgba(79,70,229,0.12)" stroke="#4F46E5" strokeWidth="1.5" />
+            <circle cx="250" cy="230" r="110" fill="rgba(15,14,23,0.07)" stroke="#0F0E17" strokeWidth="1.5" />
+            <text x="158" y="108" className="vt" textAnchor="middle">Dynamic</text>
+            <text x="158" y="124" className="vt" textAnchor="middle">Capital</text>
+            <text x="342" y="108" className="vt" textAnchor="middle">Radical</text>
+            <text x="342" y="124" className="vt" textAnchor="middle">Technology</text>
+            <text x="250" y="318" className="vt" textAnchor="middle">Strategic</text>
+            <text x="250" y="334" className="vt" textAnchor="middle">Resources</text>
+            <circle cx="250" cy="168" r="52" fill="rgba(79,70,229,0.85)" />
+            <text x="250" y="162" className="vc" textAnchor="middle">URANO</text>
+            <text x="250" y="179" className="vc" textAnchor="middle">KAPITAL</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function App() {
   const [page, setPage] = React.useState(() =>
@@ -116,6 +155,7 @@ function HomePage({ setPage }) {
       <CredBar />
       <CarouselSection />
       <ThesisSection />
+      <VennSection />
       <StatsSection />
       <FocusAreasSection />
       <PhasesSection />
