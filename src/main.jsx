@@ -542,7 +542,7 @@ function StructureSection() {
       <div className="structure-grid">
         <div className="struct-card purple-top">
           <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="struct-logo struct-logo-link fenix-img-wrap">
-            <img src="/fenix-logo-img.png" alt="House of Fenix" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'10px'}} />
+            <img src="/fenix-logo-img.png" alt="House of Fenix" style={{width:'100%',height:'100%',objectFit:'contain',objectPosition:'center',borderRadius:0}} />
           </a>
           <p className="struct-entity">Fund manager</p>
           <h3>House of Fenix</h3>

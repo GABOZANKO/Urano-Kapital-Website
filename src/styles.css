@@ -347,11 +347,26 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
 .eco-title-link:hover { color: var(--purple); }
 .struct-logo-link { display: flex; align-items: center; justify-content: center; text-decoration: none; transition: opacity 0.2s; }
 .struct-logo-link:hover { opacity: 0.85; }
-.fenix-bg-struct { background: #0a0a0a !important; border: 1px solid rgba(255,255,255,0.1); }
-.fenix-img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+.fenix-bg-struct { background: #0a0a0a !important; border: 1px solid rgba(255,255,255,0.12); }
 .eco-logo-wrap.fenix-bg { background: #0a0a0a; }
-.eco-logo-wrap.fenix-img-wrap { background: #0a0a0a; overflow: hidden; padding: 0; }
-.fenix-img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+.eco-logo-wrap.fenix-img-wrap,
+.struct-logo.fenix-img-wrap {
+  background: #0a0a0a !important;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 10px 12px !important;
+  overflow: hidden;
+}
+.eco-logo-wrap.fenix-img-wrap { width: 116px; height: 68px; }
+.struct-logo.fenix-img-wrap { width: 104px; height: 64px; }
+.fenix-img,
+.struct-logo.fenix-img-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+}
 
 /* Fix footer logo visibility */
 .site-footer .footer-logo-btn img { width: 4rem; height: 4rem; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; object-fit: contain; padding: 2px; }
@@ -379,11 +394,12 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
 .venn-diagram { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 1.5rem 1rem 1rem; }
 
 /* ── BIO CREDENTIAL ROW — cleaner layout ── */
-.cred-row { display: flex; align-items: baseline; gap: 10px; padding: 13px 20px; background: #fff; border-bottom: 0.5px solid var(--border); }
+.founder-credentials { border-color: rgba(15, 14, 23, 0.14); }
+.cred-row { display: grid; grid-template-columns: minmax(180px, 0.42fr) auto 1fr; align-items: baseline; column-gap: 16px; padding: 18px 30px; background: #fff; border-bottom: 0.5px solid var(--border); }
 .cred-row:last-child { border-bottom: none; }
-.cred-sep { color: var(--ink-faint); font-size: 0.85rem; flex-shrink: 0; }
-.cred-tag { font-size: 0.82rem; font-weight: 700; font-family: var(--mono); color: var(--ink); min-width: 170px; flex-shrink: 0; line-height: 1.5; }
-.cred-rest { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.55; }
+.cred-sep { color: rgba(15, 14, 23, 0.42); font-size: 0.85rem; flex-shrink: 0; }
+.cred-tag { min-width: 0; color: #05050b; font-size: 0.92rem; font-weight: 700; font-family: var(--mono); letter-spacing: 0.01em; line-height: 1.45; }
+.cred-rest { color: #27273a; font-size: 0.98rem; line-height: 1.65; }
 
 /* ── FOOTER LOGO — force visibility ── */
 .footer-logo-btn { display: flex !important; align-items: center; padding: 0; }
@@ -399,4 +415,21 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
 }
 
 /* ── STRUCT FENIX ── */
-.struct-logo.fenix-img-wrap { background: #0a0a0a !important; overflow: hidden; padding: 0; }
+.struct-logo.fenix-img-wrap { background: #0a0a0a !important; overflow: hidden; }
+
+@media (max-width: 720px) {
+  .cred-row {
+    grid-template-columns: 1fr;
+    row-gap: 5px;
+    padding: 16px 20px;
+  }
+
+  .cred-sep {
+    display: none;
+  }
+
+  .cred-tag,
+  .cred-rest {
+    font-size: 0.92rem;
+  }
+}
