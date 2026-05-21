@@ -80,7 +80,7 @@ function SiteHeader({ page, setPage }) {
   return (
     <header className="site-header">
       <button className="brand-btn" onClick={() => setPage('home')} aria-label="Urano Kapital home">
-        <img src="/urano-logo-new.png" alt="Urano Kapital" />
+        <img src="/urano-logo.webp" alt="Urano Kapital" />
         <span>Urano Kapital</span>
       </button>
       <nav aria-label="Main navigation">
@@ -333,7 +333,7 @@ function FounderSection() {
   return (
     <section className="founder-section" id="team">
       <div className="founder-image">
-        <img src="/gabriel-zanko-new.jpg" alt="Gabriel Žanko" loading="lazy" decoding="async" />
+        <img src="/gabriel-zanko.webp" alt="Gabriel Žanko" loading="lazy" decoding="async" />
       </div>
       <div className="founder-copy">
         <div className="section-eyebrow"><span className="eyebrow-line" /><span>Leadership</span></div>
@@ -375,7 +375,7 @@ function StructureSection() {
       <div className="structure-grid">
         <div className="struct-card purple-top">
           <div className="struct-logo">
-            <img src="/urano-logo-new.png" alt="Urano Kapital" />
+            <img src="/urano-logo.webp" alt="Urano Kapital" />
           </div>
           <p className="struct-entity">Fund manager</p>
           <h3>House of Fenix</h3>
@@ -389,7 +389,7 @@ function StructureSection() {
         </div>
         <div className="struct-card gray-top">
           <div className="struct-logo">
-            <img src="/life3-logo-new.png" alt="LIFE3" />
+            <img src="/life3-logo.webp" alt="LIFE3" />
           </div>
           <p className="struct-entity">Investment banking</p>
           <h3>LIFE3</h3>
@@ -551,7 +551,7 @@ function SiteFooter({ setPage }) {
     <footer className="site-footer">
       <div className="footer-brand">
         <button onClick={() => setPage('home')} aria-label="Urano Kapital home">
-          <img src="/urano-logo-new.png" alt="Urano Kapital" />
+          <img src="/urano-logo.webp" alt="Urano Kapital" />
         </button>
         <div>
           <strong>Urano Kapital</strong>
