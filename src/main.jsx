@@ -17,22 +17,22 @@ const thesis = [
 
 const artPanels = [
   {
-    src: '/urano-art-energy.jpg',
+    src: '/urano-art-energy.webp',
     title: 'Energy transition',
     text: 'Hydrogen, solar, wind, storage, and infrastructure systems that support industrial resilience.'
   },
   {
-    src: '/urano-art-glass-warm.jpg',
+    src: '/urano-art-glass-warm.webp',
     title: 'Frontier capital',
     text: 'Flexible capital structures for breakthrough science, infrastructure, and strategic markets.'
   },
   {
-    src: '/urano-art-glass-blue.jpg',
+    src: '/urano-art-glass-blue.webp',
     title: 'Computational rails',
     text: 'AI, quantum computing, decentralized infrastructure, and emerging financial networks.'
   },
   {
-    src: '/urano-art-systems.jpg',
+    src: '/urano-art-systems.webp',
     title: 'Strategic resources',
     text: 'Critical resources, supply chains, and regional platforms close to where systems are built.'
   }
@@ -63,22 +63,22 @@ const chartLines = [
 
 const strategySlides = [
   {
-    src: '/urano-art-systems.jpg',
+    src: '/urano-art-systems.webp',
     label: 'Strategic Resources',
     text: 'Critical inputs, industrial capacity, and regional supply chains.'
   },
   {
-    src: '/urano-art-energy.jpg',
+    src: '/urano-art-energy.webp',
     label: 'Advanced Energy',
     text: 'Solar, hydrogen, storage, and infrastructure systems.'
   },
   {
-    src: '/urano-art-glass-blue.jpg',
+    src: '/urano-art-glass-blue.webp',
     label: 'Computational Frontiers',
     text: 'AI, compute, quantum, and emerging financial rails.'
   },
   {
-    src: '/urano-art-glass-violet.jpg',
+    src: '/urano-art-glass-violet.webp',
     label: 'Dynamic Capital',
     text: 'Flexible structures for complex technology deployment.'
   }
@@ -168,7 +168,7 @@ function Header({ page, setPage }) {
   return (
     <header className="site-header">
       <button className="brand-button" onClick={() => setPage('home')} aria-label="Urano Kapital home">
-        <img src="/urano-logo.png" alt="" />
+        <img src="/urano-logo.webp" alt="" decoding="async" />
         <span>Urano Kapital</span>
       </button>
       <nav aria-label="Main navigation">
@@ -189,7 +189,12 @@ function HomePage({ setPage }) {
     <main>
       <section className="hero">
         <figure className="hero-image">
-          <img src="/urano-art-glass-warm.jpg" alt="Abstract color field representing Urano Kapital" />
+          <img
+            src="/urano-art-glass-warm.webp"
+            alt="Abstract color field representing Urano Kapital"
+            decoding="async"
+            fetchPriority="high"
+          />
         </figure>
         <div className="hero-copy">
           <p className="kicker">Institutional deep tech capital</p>
@@ -222,7 +227,7 @@ function HomePage({ setPage }) {
       <section className="visual-thesis" aria-label="Urano Kapital visual thesis">
         {artPanels.map((panel) => (
           <figure key={panel.src}>
-            <img src={panel.src} alt="" />
+            <img src={panel.src} alt="" loading="lazy" decoding="async" />
             <figcaption>
               <h3>{panel.title}</h3>
               <p>{panel.text}</p>
@@ -235,7 +240,12 @@ function HomePage({ setPage }) {
       <InvestmentPhasesGraph />
 
       <section className="image-statement">
-        <img src="/urano-art-glass-violet.jpg" alt="Abstract color field representing capital and technology systems" />
+        <img
+          src="/urano-art-glass-violet.webp"
+          alt="Abstract color field representing capital and technology systems"
+          loading="lazy"
+          decoding="async"
+        />
         <div>
           <p className="kicker">Investment thesis</p>
           <h2>Dynamic Capital × Radical Technology × Strategic Resources</h2>
@@ -288,7 +298,7 @@ function HomePage({ setPage }) {
 
       <section className="partner-section">
         <a className="partner-logo" href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">
-          <img src="/life3-logo.png" alt="LIFE3 logo" />
+          <img src="/life3-logo.webp" alt="LIFE3 logo" loading="lazy" decoding="async" />
         </a>
         <div>
           <p className="kicker">Partner platform</p>
@@ -446,7 +456,7 @@ function StrategyCarousel() {
       <div className="carousel-stage">
         {strategySlides.map((slide, index) => (
           <figure className={index === active ? 'active' : ''} key={slide.src}>
-            <img src={slide.src} alt="" />
+            <img src={slide.src} alt="" loading="lazy" decoding="async" />
             <figcaption>
               <span>{slide.label}</span>
               <p>{slide.text}</p>
@@ -507,7 +517,7 @@ function FounderSection() {
   return (
     <section className="founder-section">
       <figure className="founder-image">
-        <img src="/gabriel-zanko.jpg" alt="Gabriel Žanko" />
+        <img src="/gabriel-zanko.webp" alt="Gabriel Žanko" loading="lazy" decoding="async" />
       </figure>
       <div>
         <p className="kicker">Founder</p>
@@ -699,7 +709,7 @@ function Footer({ setPage }) {
   return (
     <footer>
       <button onClick={() => setPage('home')} aria-label="Urano Kapital home">
-        <img src="/urano-logo.png" alt="" />
+        <img src="/urano-logo.webp" alt="" loading="lazy" decoding="async" />
       </button>
       <div>
         <strong>Urano Kapital</strong>
