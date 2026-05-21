@@ -512,7 +512,7 @@ function EcosystemSection() {
 
         <div className="eco-card">
           <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-logo-wrap fenix-img-wrap eco-logo-link">
-            <img src="/fenix-logo.svg" alt="Fenix Protocol" className="eco-logo fenix-img" />
+            <span className="fenix-wordmark" aria-label="Fenix Protocol">FENIX</span>
           </a>
           <div className="eco-badge partner">Frontier infrastructure</div>
           <h3><a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-title-link">Fenix Protocol</a></h3>
@@ -542,14 +542,16 @@ function StructureSection() {
       <div className="structure-grid">
         <div className="struct-card purple-top">
           <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="struct-logo struct-logo-link fenix-img-wrap">
-            <img src="/fenix-logo.svg" alt="House of Fenix" className="fenix-img" />
+            <span className="fenix-wordmark" aria-label="House of Fenix">FENIX</span>
           </a>
           <p className="struct-entity">Fund manager</p>
           <h3>House of Fenix</h3>
           <p>EU-based umbrella platform managing Urano Kapital. Oversees fund strategy, LP relationships, and compliance. Jurisdiction: Zagreb, Croatia.</p>
         </div>
         <div className="struct-card orange-top">
-          <div className="struct-logo urano-badge">UK</div>
+          <div className="struct-logo urano-logo-badge">
+            <img src="/urano-kapital-logo.png" alt="Urano Kapital" />
+          </div>
           <p className="struct-entity">Investment platform</p>
           <h3>Urano Kapital</h3>
           <p>Croatia-EU based investment strategy and fund platform. Issues SPVs per project. Raises dedicated vehicles by sector (e.g. Energy Fund, AI Fund).</p>
