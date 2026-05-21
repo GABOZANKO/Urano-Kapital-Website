@@ -446,7 +446,7 @@ function FounderSection() {
   return (
     <section className="founder-section" id="team">
       <div className="founder-image">
-        <img src="/gabriel-zanko.webp" alt="Gabriel Žanko" loading="lazy" decoding="async" />
+        <img src="/gabriel-zanko.webp" alt="Gabriel Žanko" loading="lazy" decoding="async" style={{objectPosition:'center 15%'}} />
       </div>
       <div className="founder-copy">
         <div className="section-eyebrow"><span className="eyebrow-line" /><span>Leadership</span></div>
@@ -489,9 +489,9 @@ function EcosystemSection() {
       <div className="ecosystem-grid">
 
         <div className="eco-card primary-eco">
-          <div className="eco-logo-wrap">
+          <a href="https://urano.io" target="_blank" rel="noreferrer" className="eco-logo-wrap eco-logo-link">
             <img src="/urano-logo.webp" alt="Urano Kapital" className="eco-logo" />
-          </div>
+          </a>
           <div className="eco-badge current">Current platform</div>
           <h3>Urano Kapital</h3>
           <p className="eco-url">urano.io</p>
@@ -506,11 +506,11 @@ function EcosystemSection() {
         </div>
 
         <div className="eco-card">
-          <div className="eco-logo-wrap dark">
+          <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer" className="eco-logo-wrap dark eco-logo-link">
             <img src="/life3-logo.webp" alt="LIFE3" className="eco-logo" />
-          </div>
+          </a>
           <div className="eco-badge partner">Investment banking arm</div>
-          <h3>LIFE3</h3>
+          <h3><a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer" className="eco-title-link">LIFE3</a></h3>
           <p className="eco-url">mobileyourlife.com</p>
           <p>Global technology capital and strategic finance platform operating across Asia, the Middle East, Europe, and Latin America. Structures capital, enables liquidity, and supports international expansion for high-impact ventures.</p>
           <div className="tag-row">
@@ -522,11 +522,11 @@ function EcosystemSection() {
         </div>
 
         <div className="eco-card">
-          <div className="eco-logo-wrap fenix-bg">
-            <span className="eco-fenix-mark">𝔽</span>
-          </div>
+          <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-logo-wrap fenix-bg eco-logo-link">
+            <img src="/fenix-logo.svg" alt="Fenix Protocol" className="eco-logo fenix-img" />
+          </a>
           <div className="eco-badge partner">Frontier infrastructure</div>
-          <h3>Fenix Protocol</h3>
+          <h3><a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-title-link">Fenix Protocol</a></h3>
           <p className="eco-url">fenixprotocol.com</p>
           <p>Bitcoin-native institutional layer for tokenized city assets, EUR-backed settlement, regional funds, and civic transformation. Live on Bitcoin mainnet with 5 Clarity contracts and 189 tests passing.</p>
           <div className="tag-row">
@@ -552,7 +552,9 @@ function StructureSection() {
       </div>
       <div className="structure-grid">
         <div className="struct-card purple-top">
-          <div className="struct-logo"><img src="/urano-logo.webp" alt="Urano Kapital" /></div>
+          <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="struct-logo struct-logo-link fenix-bg-struct">
+            <img src="/fenix-logo.svg" alt="House of Fenix" style={{width:'100%',height:'100%',objectFit:'contain'}} />
+          </a>
           <p className="struct-entity">Fund manager</p>
           <h3>House of Fenix</h3>
           <p>EU-based umbrella platform managing Urano Kapital. Oversees fund strategy, LP relationships, and compliance. Jurisdiction: Zagreb, Croatia.</p>
@@ -564,7 +566,9 @@ function StructureSection() {
           <p>Croatia-EU based investment strategy and fund platform. Issues SPVs per project. Raises dedicated vehicles by sector (e.g. Energy Fund, AI Fund).</p>
         </div>
         <div className="struct-card gray-top">
-          <div className="struct-logo dark-bg"><img src="/life3-logo.webp" alt="LIFE3" /></div>
+          <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer" className="struct-logo dark-bg struct-logo-link">
+            <img src="/life3-logo.webp" alt="LIFE3" />
+          </a>
           <p className="struct-entity">Investment banking</p>
           <h3>LIFE3</h3>
           <p>Global deep tech investment banking arm. Originates deals, structures capital, and raises from LPs. Operating globally via <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer" className="inline-link">mobileyourlife.com</a>.</p>
@@ -714,7 +718,7 @@ function SiteFooter({ setPage }) {
   return (
     <footer className="site-footer">
       <div className="footer-brand">
-        <button onClick={() => setPage('home')} aria-label="Urano Kapital home">
+        <button onClick={() => setPage('home')} aria-label="Urano Kapital home" className="footer-logo-btn">
           <img src="/urano-logo.webp" alt="Urano Kapital" />
         </button>
         <div>
