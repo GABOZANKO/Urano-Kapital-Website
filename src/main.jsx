@@ -2,13 +2,6 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const focusAreas = [
-  'Artificial intelligence and compute infrastructure',
-  'Advanced energy and industrial systems',
-  'Critical resources and strategic supply chains',
-  'Emerging financial infrastructure'
-];
-
 const capitalFormats = [
   'Deal-by-deal SPVs and syndications',
   'Private market secondary and pre-IPO opportunities',
@@ -16,23 +9,10 @@ const capitalFormats = [
   'Regional platforms with local partners and institutions'
 ];
 
-const frontierThemes = [
-  'Green energy transition: hydrogen, solar, wind, and next-generation energy systems',
-  'Space exploration, strategic resources, and innovative natural resource extraction',
-  'Decentralized infrastructure, Web3, and emerging financial rails',
-  'AI, quantum computing, AGI, and computational frontiers'
-];
-
 const thesis = [
   ['Dynamic Capital', 'Opportunity-specific structures aligned to ownership, risk, and duration.'],
   ['Radical Technology', 'System-level innovation across AI, energy, infrastructure, and financial rails.'],
   ['Strategic Resources', 'Critical inputs and geographies that strengthen long-term industrial resilience.']
-];
-
-const metrics = [
-  ['8+', 'years building the platform'],
-  ['20+', 'years global operating experience'],
-  ['5', 'core system investment domains']
 ];
 
 const artPanels = [
@@ -101,6 +81,47 @@ const strategySlides = [
     src: '/urano-art-glass-violet.jpg',
     label: 'Dynamic Capital',
     text: 'Flexible structures for complex technology deployment.'
+  }
+];
+
+const coreSystemNodes = [
+  ['Technology', 'AI, compute infrastructure, semiconductors, and frontier science.'],
+  ['Capital', 'Private equity-led strategies, structured capital, venture, and financial architecture.'],
+  ['Society', 'Energy, infrastructure, strategic resources, and systems that organize economic activity.']
+];
+
+const investmentPhases = [
+  {
+    phase: 'Phase I',
+    title: 'Intelligent Systems & Compute',
+    points: ['AI infrastructure & compute', 'Semiconductors & AI chips', 'Capital-efficient technology pillar']
+  },
+  {
+    phase: 'Phase II',
+    title: 'Energy & Industrial Deep Tech',
+    points: [
+      'Advanced nuclear and next-generation fission',
+      'Hydrogen, storage, and advanced materials',
+      'Long-duration infrastructure exposure'
+    ]
+  },
+  {
+    phase: 'Phase III',
+    title: 'Strategic Resources & Commodities',
+    points: [
+      'Gold, silver, copper, and strategic minerals',
+      'Critical inputs for AI, energy, and electrification',
+      'Structural exposure, not trading'
+    ]
+  },
+  {
+    phase: 'Phase IV',
+    title: 'Frontier Technologies',
+    points: [
+      'Intelligent systems and frontier compute',
+      'Energy and industrial infrastructure',
+      'Capital and financial architecture'
+    ]
   }
 ];
 
@@ -185,15 +206,6 @@ function HomePage({ setPage }) {
         </div>
       </section>
 
-      <section className="metrics-strip" aria-label="Urano Kapital platform metrics">
-        {metrics.map(([value, label]) => (
-          <div key={label}>
-            <strong>{value}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
-      </section>
-
       <section className="intro-grid">
         <div>
           <p className="kicker">Development phase</p>
@@ -219,36 +231,8 @@ function HomePage({ setPage }) {
         ))}
       </section>
 
-      <section className="list-section">
-        <p className="section-label">Core systems</p>
-        <div className="line-list">
-          {focusAreas.map((item) => (
-            <div className="line-row" key={item}>
-              <span>{item}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="two-column compact-section">
-        <div>
-          <p className="kicker">Investment strategy</p>
-          <h2>Radical, system-level technologies that form the backbone of the next economy.</h2>
-        </div>
-        <div>
-          <p>
-            We invest in radical, system-level technologies that form the backbone of the next
-            economy: AI and semiconductor infrastructure, advanced energy and industrial systems,
-            strategic resources, and new financial rails that enable decentralized and digital
-            markets.
-          </p>
-          <ul className="quiet-list">
-            {frontierThemes.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <CoreSystemsGraph />
+      <InvestmentPhasesGraph />
 
       <section className="image-statement">
         <img src="/urano-art-glass-violet.jpg" alt="Abstract color field representing capital and technology systems" />
@@ -322,6 +306,74 @@ function HomePage({ setPage }) {
       <FounderSection />
       <ContactSection />
     </main>
+  );
+}
+
+function CoreSystemsGraph() {
+  return (
+    <section className="systems-map-section">
+      <div className="systems-copy">
+        <p className="kicker">Core systems</p>
+        <h2>Technology, capital, and society converging into system-level transformation.</h2>
+        <p>
+          Urano Kapital is designed around the intersection where radical technologies reshape how
+          societies produce energy, build infrastructure, coordinate capital, and organize economic
+          systems.
+        </p>
+      </div>
+      <div className="systems-map" aria-label="Technology, capital, and society diagram">
+        {coreSystemNodes.map(([title, text], index) => (
+          <article className={`system-node node-${index + 1}`} key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+        <div className="system-core">
+          <strong>Urano Kapital</strong>
+          <span>Radical technologies + adaptive capital</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function InvestmentPhasesGraph() {
+  return (
+    <section className="phase-section">
+      <div className="phase-heading">
+        <p className="kicker">Investment phases</p>
+        <h2>Four structural forces shaping the next global cycle.</h2>
+        <p>
+          We invest across AI and deep tech, energy and industrial infrastructure, capital and
+          financial architecture, and the strategic resources behind them, using the right instrument
+          for the right opportunity.
+        </p>
+        <a className="text-link" href="/urano-capital-deck-2026.pdf" target="_blank" rel="noreferrer">
+          View Urano Kapital deck
+        </a>
+      </div>
+      <div className="phase-diagram">
+        <div className="phase-pyramid" aria-hidden="true">
+          <span>Artificial Intelligence</span>
+          <span>Urano Kapital Thesis</span>
+          <span>Energy Infrastructure</span>
+          <span>Strategic Resources</span>
+        </div>
+        <div className="phase-cards">
+          {investmentPhases.map((phase) => (
+            <article key={phase.phase}>
+              <span>{phase.phase}</span>
+              <h3>{phase.title}</h3>
+              <ul>
+                {phase.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
