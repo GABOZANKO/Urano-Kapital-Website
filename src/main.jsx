@@ -40,13 +40,8 @@ const instruments = [
 ];
 
 const presenceList = [
-  { flag: '🇭🇷', city: 'Zagreb', role: 'EU Operating Base' },
-  { flag: '🇩🇰', city: 'Copenhagen', role: 'Hub' },
-  { flag: '🇩🇪', city: 'Frankfurt', role: 'Capital Network' },
-  { flag: '🇬🇧', city: 'London', role: 'Capital Network' },
-  { flag: '🇲🇨', city: 'Monaco', role: 'Capital Network' },
-  { flag: '🇮🇹', city: 'Milan', role: 'Capital Network' },
-  { flag: '🇨🇭', city: 'Zurich', role: 'Next Hub' },
+  { flag: '🇩🇪', city: 'Frankfurt', role: 'Primary' },
+  { flag: '🇱🇺', city: 'Luxembourg', role: 'Office' },
 ];
 
 const chartData = [
@@ -196,8 +191,7 @@ function CredBar() {
     <div className="cred-bar">
       <div className="cred-inner">
         {[
-          ['EU Jurisdiction', 'Croatia / Zagreb'],
-          ['House of Fenix', 'Fund Manager'],
+          ['Locations', 'Frankfurt · Luxembourg'],
           ['LIFE3', 'Investment Banking Platform'],
           ['WEF Davos · LEAP · Techstars', 'Speaking & Mentoring'],
           ['', 'Europe · Middle East · Asia · Americas'],
@@ -207,7 +201,7 @@ function CredBar() {
               <span className="cred-dot" />
               <span className="cred-text">{strong && <strong>{strong}</strong>}{strong ? ' · ' : ''}{rest}</span>
             </div>
-            {i < 4 && <span className="cred-div" />}
+            {i < 3 && <span className="cred-div" />}
           </React.Fragment>
         ))}
       </div>
@@ -439,7 +433,7 @@ function FounderSection() {
       <div className="founder-copy">
         <div className="section-eyebrow"><span className="eyebrow-line" /><span>Leadership</span></div>
         <h2>Gabriel Žanko</h2>
-        <p className="founder-title">General Partner, Urano Kapital · CEO, LIFE3 · Founder, House of Fenix</p>
+        <p className="founder-title">General Partner, Urano Kapital · CEO, LIFE3</p>
         <p>Gabriel brings over 20 years of experience across finance, telecommunications, and deep technology — spanning PwC, Nokia, and Nokia Siemens. Born and raised in Venezuela, he developed early expertise in finance, audit, and complex systems in fast-moving environments. Bitcoin investor since 2013.</p>
         <p>Through LIFE3, he has structured and raised over $30M for global technology and infrastructure ventures, with $100M+ structured across AI, energy, and strategic resources across Europe, the Middle East, Asia, and the Americas. Speaker at WEF Davos, LEAP Saudi Arabia, and Hong Kong Blockchain Week. Mentor at Techstars and Startup World Cup.</p>
         <div className="founder-credentials">
@@ -473,7 +467,7 @@ function EcosystemSection() {
       <div className="section-header">
         <div className="section-eyebrow"><span className="eyebrow-line" /><span>The ecosystem</span></div>
         <h2>Three platforms.<br /><em>One interconnected vision.</em></h2>
-        <p className="section-sub">Urano Kapital operates within the House of Fenix ecosystem — a set of complementary platforms spanning investment banking, deep tech capital, and Bitcoin-native civic finance infrastructure.</p>
+        <p className="section-sub">Urano Kapital sits alongside a set of complementary platforms spanning investment banking, deep tech capital, and Bitcoin-native civic finance infrastructure.</p>
       </div>
       <div className="ecosystem-grid">
 
@@ -537,24 +531,16 @@ function StructureSection() {
       <div className="section-header">
         <div className="section-eyebrow"><span className="eyebrow-line" /><span>Legal & operating structure</span></div>
         <h2>EU-based. <em>Globally structured.</em></h2>
-        <p className="section-sub">Urano Kapital operates from a regulated European foundation, with fund vehicles and jurisdictions that expand as the platform scales.</p>
+        <p className="section-sub">Urano Kapital operates from Frankfurt and Luxembourg, with fund vehicles and jurisdictions that expand as the platform scales.</p>
       </div>
       <div className="structure-grid">
-        <div className="struct-card purple-top">
-          <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="struct-logo struct-logo-link fenix-img-wrap">
-            <span className="fenix-wordmark" aria-label="House of Fenix">FENIX</span>
-          </a>
-          <p className="struct-entity">Fund manager</p>
-          <h3>House of Fenix</h3>
-          <p>EU-based umbrella platform managing Urano Kapital. Oversees fund strategy, LP relationships, and compliance. Jurisdiction: Zagreb, Croatia.</p>
-        </div>
         <div className="struct-card orange-top">
           <div className="struct-logo urano-logo-badge">
             <img src="/urano-kapital-logo.png" alt="Urano Kapital" />
           </div>
           <p className="struct-entity">Investment platform</p>
           <h3>Urano Kapital</h3>
-          <p>Croatia-EU based investment strategy and fund platform. Issues SPVs per project. Raises dedicated vehicles by sector (e.g. Energy Fund, AI Fund).</p>
+          <p>Investment strategy and fund platform based in Frankfurt and Luxembourg. Issues SPVs per project. Raises dedicated vehicles by sector (e.g. Energy Fund, AI Fund).</p>
         </div>
         <div className="struct-card gray-top">
           <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer" className="struct-logo dark-bg struct-logo-link">
@@ -566,7 +552,7 @@ function StructureSection() {
         </div>
       </div>
       <div className="presence-section">
-        <p className="instruments-label">Global presence</p>
+        <p className="instruments-label">Locations</p>
         <div className="presence-list">
           {presenceList.map(({ flag, city, role }) => (
             <div className="presence-pill" key={city}>
@@ -574,10 +560,6 @@ function StructureSection() {
               <span><strong>{city}</strong> · {role}</span>
             </div>
           ))}
-          <div className="presence-pill">
-            <span className="presence-flag">🌍</span>
-            <span>Middle East · Asia · Americas</span>
-          </div>
         </div>
       </div>
     </section>
@@ -714,7 +696,7 @@ function SiteFooter({ setPage }) {
         </button>
         <div>
           <strong>Urano Kapital</strong>
-          <p>Deep Tech Investment Platform · House of Fenix · EU</p>
+          <p>Deep Tech Investment Platform · Frankfurt · Luxembourg</p>
         </div>
       </div>
       <div className="footer-links">
@@ -725,7 +707,7 @@ function SiteFooter({ setPage }) {
         <a href="mailto:team@urano.io">Contact</a>
         <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
-      <p className="footer-legal">EU-based (Croatia) · Managed by House of Fenix · For qualified investors only. Not an offer to sell securities.</p>
+      <p className="footer-legal">Frankfurt · Luxembourg · For qualified investors only. Not an offer to sell securities.</p>
     </footer>
   );
 }

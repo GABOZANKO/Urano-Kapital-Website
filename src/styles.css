@@ -218,7 +218,7 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
 .eco-link:hover { color: var(--orange); }
 
 /* ── STRUCTURE ── */
-.structure-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 3.5rem; }
+.structure-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 3.5rem; }
 .struct-card { border: 1px solid var(--border); border-radius: 14px; padding: 2.25rem 2rem; background: #fff; position: relative; overflow: hidden; }
 .struct-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
 .struct-card.purple-top::before { background: var(--purple); }
@@ -588,4 +588,11 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
   .venn-diagram img {
     max-width: 100%;
   }
+}
+
+
+/* Credentials bar wraps on mobile instead of clipping */
+@media (max-width: 860px) {
+  .cred-item { white-space: normal; align-items: flex-start; }
+  .cred-dot { margin-top: 0.55em; }
 }
