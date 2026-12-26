@@ -505,8 +505,8 @@ function EcosystemSection() {
         </div>
 
         <div className="eco-card">
-          <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-logo-wrap fenix-img-wrap eco-logo-link">
-            <span className="fenix-wordmark" aria-label="Fenix Protocol">FENIX</span>
+          <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-logo-wrap fenix-img-wrap fenix-logo-real eco-logo-link">
+            <img src="/fenix-protocol-logo.png" alt="Fenix Protocol" />
           </a>
           <div className="eco-badge partner">Frontier infrastructure</div>
           <h3><a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer" className="eco-title-link">Fenix Protocol</a></h3>

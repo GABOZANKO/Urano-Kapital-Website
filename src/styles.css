@@ -596,3 +596,14 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
   .cred-item { white-space: normal; align-items: flex-start; }
   .cred-dot { margin-top: 0.55em; }
 }
+
+
+/* Fenix Protocol logo (real artwork, square, transparent rounded corners) */
+.eco-logo-wrap.fenix-img-wrap.fenix-logo-real {
+  width: 100px !important; height: 100px !important;
+  background: transparent !important; border: 0 !important; padding: 0 !important;
+  border-radius: 0; overflow: visible;
+}
+.eco-logo-wrap.fenix-img-wrap.fenix-logo-real img {
+  width: 100% !important; height: 100% !important; object-fit: contain !important; display: block;
+}
