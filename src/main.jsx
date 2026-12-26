@@ -572,10 +572,37 @@ function ContactSection() {
     const { name, value, checked, type } = e.target;
     setForm(f => ({ ...f, [name]: type === 'checkbox' ? checked : value }));
   };
-  const submit = e => {
+  const [status, setStatus] = React.useState('idle'); // idle | sending | success | error
+  const submit = async e => {
     e.preventDefault();
-    const body = [`Name: ${form.firstName} ${form.lastName}`.trim(), `Email: ${form.email}`, `Website: ${form.website || 'N/A'}`, `Updates: ${form.updates ? 'Yes' : 'No'}`, '', form.message || 'I would like to discuss an investment partnership.'].join('\n');
-    window.location.href = `mailto:team@urano.io?subject=${encodeURIComponent('Urano Kapital — partnership inquiry')}&body=${encodeURIComponent(body)}`;
+    const data = new FormData(e.target);
+    if (data.get('botcheck')) return; // spam trap: real visitors never see or tick this
+    setStatus('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: '03693c4d-2756-44c8-9cb9-a8232060c31c',
+          subject: 'Urano Kapital — partnership inquiry',
+          from_name: 'Urano Kapital website',
+          name: `${form.firstName} ${form.lastName}`.trim(),
+          email: form.email,
+          website: form.website || 'N/A',
+          news_and_updates: form.updates ? 'Yes' : 'No',
+          message: form.message || 'I would like to discuss an investment partnership.'
+        })
+      });
+      const json = await res.json();
+      if (json.success) {
+        setStatus('success');
+        setForm({ firstName:'', lastName:'', email:'', website:'', message:'', updates:false });
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
   return (
     <section className="contact-section" id="contact">
@@ -597,7 +624,10 @@ function ContactSection() {
         <label>Website <input name="website" type="url" placeholder="https://" value={form.website} onChange={update} /></label>
         <label>Message <textarea name="message" rows="4" value={form.message} onChange={update} /></label>
         <label className="checkbox-row"><input name="updates" type="checkbox" checked={form.updates} onChange={update} /><span>Sign up for news and updates</span></label>
-        <button type="submit" className="btn-submit">Send inquiry</button>
+        <input type="checkbox" name="botcheck" tabIndex="-1" autoComplete="off" className="hp-field" aria-hidden="true" />
+        <button type="submit" className="btn-submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send inquiry'}</button>
+        {status === 'success' && <p className="form-status ok" role="status">Thank you — your message has been sent. We will be in touch shortly.</p>}
+        {status === 'error' && <p className="form-status err" role="alert">Something went wrong and your message was not sent. Please try again in a moment or reach us on LinkedIn.</p>}
       </form>
     </section>
   );

@@ -607,3 +607,11 @@ nav button:hover, nav button.active { color: var(--ink); border-color: var(--ink
 .eco-logo-wrap.fenix-img-wrap.fenix-logo-real img {
   width: 100% !important; height: 100% !important; object-fit: contain !important; display: block;
 }
+
+
+/* Contact form: spam trap + status messages */
+.contact-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.btn-submit:disabled { opacity: 0.6; cursor: wait; }
+.form-status { font-size: 0.92rem; line-height: 1.6; margin: 0; padding: 0.85rem 1rem; border-radius: 6px; }
+.form-status.ok { color: #d7f5df; background: rgba(46,160,90,0.18); border: 1px solid rgba(46,160,90,0.45); }
+.form-status.err { color: #ffd9d4; background: rgba(220,70,50,0.18); border: 1px solid rgba(220,70,50,0.45); }
