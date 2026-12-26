@@ -585,7 +585,6 @@ function ContactSection() {
         <p>Whether you are an LP, a founder building in deep tech, energy or frontier sciences, or a co-investor — we want to hear from you.</p>
         <p>For investment partnerships, co-investments, or strategic opportunities in deep technology and energy infrastructure, please contact our team.</p>
         <div className="contact-links">
-          <a href="mailto:team@urano.io">team@urano.io</a>
           <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
@@ -704,7 +703,7 @@ function SiteFooter({ setPage }) {
         <button onClick={() => setPage('home')}>Platform</button>
         <a href="https://www.mobileyourlife.com/" target="_blank" rel="noreferrer">LIFE3</a>
         <a href="https://www.fenixprotocol.com/" target="_blank" rel="noreferrer">Fenix Protocol</a>
-        <a href="mailto:team@urano.io">Contact</a>
+        <button onClick={() => { setPage('home'); setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 80); }}>Contact</button>
         <a href="https://www.linkedin.com/in/gabrielzanko/" target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
       <p className="footer-legal">Frankfurt · Luxembourg · For qualified investors only. Not an offer to sell securities.</p>
